@@ -9,49 +9,87 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as _mainIndexRouteImport } from './routes/__main/index'
+import { Route as _authRegistrationRouteImport } from './routes/__auth/registration'
+import { Route as _authLoginRouteImport } from './routes/__auth/login'
 
-const IndexRoute = IndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => rootRouteImport,
+const _mainIndexRoute = _mainIndexRouteImport.update({
+  id: '/__main/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const _authRegistrationRoute = _authRegistrationRouteImport.update({
+  id: '/__auth/registration',
+  path: '/registration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const _authLoginRoute = _authLoginRouteImport.update({
+  id: '/__auth/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-    '/': typeof IndexRoute
+  '/login': typeof _authLoginRoute
+  '/registration': typeof _authRegistrationRoute
+  '/': typeof _mainIndexRoute
 }
 export interface FileRoutesByTo {
-    '/': typeof IndexRoute
+  '/login': typeof _authLoginRoute
+  '/registration': typeof _authRegistrationRoute
+  '/': typeof _mainIndexRoute
 }
 export interface FileRoutesById {
-    __root__: typeof rootRouteImport
-    '/': typeof IndexRoute
+  __root__: typeof rootRouteImport
+  '/__auth/login': typeof _authLoginRoute
+  '/__auth/registration': typeof _authRegistrationRoute
+  '/__main/': typeof _mainIndexRoute
 }
 export interface FileRouteTypes {
-    fileRoutesByFullPath: FileRoutesByFullPath
-    fullPaths: '/'
-    fileRoutesByTo: FileRoutesByTo
-    to: '/'
-    id: '__root__' | '/'
-    fileRoutesById: FileRoutesById
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths: '/login' | '/registration' | '/'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/login' | '/registration' | '/'
+  id: '__root__' | '/__auth/login' | '/__auth/registration' | '/__main/'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-    IndexRoute: typeof IndexRoute
+  _authLoginRoute: typeof _authLoginRoute
+  _authRegistrationRoute: typeof _authRegistrationRoute
+  _mainIndexRoute: typeof _mainIndexRoute
 }
 
 declare module '@tanstack/react-router' {
-    interface FileRoutesByPath {
-        '/': {
-            id: '/'
-            path: '/'
-            fullPath: '/'
-            preLoaderRoute: typeof IndexRouteImport
-            parentRoute: typeof rootRouteImport
-        }
+  interface FileRoutesByPath {
+    '/__main/': {
+      id: '/__main/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof _mainIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
+    '/__auth/registration': {
+      id: '/__auth/registration'
+      path: '/registration'
+      fullPath: '/registration'
+      preLoaderRoute: typeof _authRegistrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__auth/login': {
+      id: '/__auth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof _authLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+  }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-    IndexRoute: IndexRoute,
+  _authLoginRoute: _authLoginRoute,
+  _authRegistrationRoute: _authRegistrationRoute,
+  _mainIndexRoute: _mainIndexRoute,
 }
-export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
