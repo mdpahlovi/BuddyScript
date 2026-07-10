@@ -2,11 +2,47 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>BuddyScript</title>
+        <!--Fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        <!--Bootstrap-->
+        <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+        <!--Common Css-->
+        <link rel="stylesheet" href="assets/css/common.css" />
+        <!--Custom Css-->
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <!--Responsive Css-->
+        <link rel="stylesheet" href="assets/css/responsive.css" />
     </head>
     <body>
         <div id="app"></div>
         <script type="module" src="/src/main.tsx"></script>
+        <!--Bootstrap-->
+        <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <!--Custom Script-->
+        <script src="assets/js/custom.js"></script>
+        <!--Notification Dropdown Logic-->
+        <script>
+            var notifyDropdown = document.querySelector('#_notify_drop')
+            var notifyDropShowBtn = document.querySelector('#_notify_btn')
+            var isDropShow1 = false
+            console.log(isDropShow1)
+
+            notifyDropShowBtn.addEventListener('click', function () {
+                isDropShow1 = !isDropShow1
+                console.log(isDropShow1)
+                if (isDropShow1) {
+                    notifyDropdown.classList.add('show')
+                    console.log('shown')
+                } else {
+                    notifyDropdown.classList.remove('show')
+                    console.log('hidden')
+                }
+            })
+        </script>
     </body>
 </html>

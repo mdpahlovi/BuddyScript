@@ -1,10 +1,9 @@
-
-@media(max-width:355px) {
+@media (max-width: 355px) {
     ._feed_inner_timeline_reaction_link {
         font-size: 12px;
     }
 }
-@media(max-width:385px) {
+@media (max-width: 385px) {
     ._top_inner_content_area_btn {
         margin: 0 0 0 10px;
     }
@@ -12,7 +11,7 @@
         margin: 0 8px 0 0;
     }
 }
-@media(max-width:390px) {
+@media (max-width: 390px) {
     ._top_inner_content_area_left_item {
         margin: 0 0 0 6px;
     }
@@ -20,7 +19,7 @@
         margin: 0 0 0 6px;
     }
 }
-@media(max-width:420px) {
+@media (max-width: 420px) {
     /*---- chat Css ----*/
     ._chat_box {
         padding: 12px;
@@ -68,7 +67,7 @@
     }
     /*---- chat Css ----*/
 }
-@media(max-width:410px) {
+@media (max-width: 410px) {
     ._rect_img_mbl_none {
         display: none;
     }
@@ -76,7 +75,7 @@
         height: calc(100vh - 82px);
     } */
 }
-@media only screen and (max-width:575px) {
+@media only screen and (max-width: 575px) {
     ._req_inner_btn_wrap {
         margin: 0;
     }
@@ -97,7 +96,7 @@
         font-size: 12px;
     }
     ._mobile_none {
-        display:none;
+        display: none;
     }
     ._rect_img_mbl_none {
         display: none;
@@ -175,7 +174,7 @@
     ._chat_inner_top_icon {
         margin: 0 0 0 16px;
     }
-    ._chat_right_top_inner_box_txt_title  {
+    ._chat_right_top_inner_box_txt_title {
         font-size: 14px;
     }
     ._chat_right_top_inner_box_image {
@@ -189,9 +188,9 @@
         padding: 12px 8px !important;
     }
     ._chat_bottom_icon_link1 {
-        padding:0;
+        padding: 0;
         width: 48px;
-        height:42px;
+        height: 42px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -206,7 +205,7 @@
         font-size: 12px;
     }
     ._border1 {
-        background: #F0F2F5;
+        background: #f0f2f5;
         display: none;
     }
     ._chat_middle_box_sender_txt_para {
@@ -224,7 +223,7 @@
     ._chat_middle_box_time_txt {
         font-size: 10px;
     }
-    ._chat_middle_day_txt { 
+    ._chat_middle_day_txt {
         font-size: 12px;
     }
     ._chat_left_top {
@@ -245,7 +244,7 @@
         padding: 12px 16px;
     }
 }
-@media only screen and (max-width:767px){
+@media only screen and (max-width: 767px) {
     ._friend_search_form {
         justify-content: flex-start;
         margin: 0px 0 20px 0;
@@ -287,7 +286,7 @@
     }
 }
 /*iPad*/
-@media(max-width:991px){
+@media (max-width: 991px) {
     ._req_inner_wrapper ._request_wrappper {
         padding: 100px 0 100px 0;
     }
@@ -351,11 +350,11 @@
         display: none;
     }
     /*---- Mobile Menu ----*/
-    ._header_mobile_menu{
+    ._header_mobile_menu {
         display: block;
     }
     ._header_mobile_menu ._header_form_grp {
-        margin:0;
+        margin: 0;
     }
     /*---- Mobile Menu Dropdown -----*/
     ._mobile_menu_dark ._layout_mode_swithing_btn {
@@ -437,7 +436,7 @@
     }
     ._top_inner_content_mobile {
         display: block;
-        background:var(--bg2);
+        background: var(--bg2);
     }
     ._top_inner_profile_image {
         display: none;
@@ -503,7 +502,7 @@
     }
     ._profile_card_progress_txt {
         width: 232px;
-        margin:8px 0 0;
+        margin: 8px 0 0;
         position: relative;
     }
     ._profile_card_progreess_bar {
@@ -543,8 +542,8 @@
     ._group_categories_btn1 {
         margin: -30px 0 0;
     }
-    ._group_recommend_wrapper  {
-        padding-bottom:90px;
+    ._group_recommend_wrapper {
+        padding-bottom: 90px;
     }
     /*---Layout CSS End ----*/
 
@@ -570,7 +569,7 @@
         height: calc(100vh - 30px);
     }
     ._chat_right_bottom_inner {
-        border-top: 1px solid #E5E5E5;
+        border-top: 1px solid #e5e5e5;
         padding: 12px 12px 40px;
     }
     ._chat_right_top_inner {
@@ -608,13 +607,13 @@
         max-width: 100%;
     }
     ._request_card_content {
-        margin:0 0 20px;
+        margin: 0 0 20px;
     }
     ._request_wrappper {
         padding: 100px 0 70px 0;
     }
     /*---- Notification mobile ----*/
-    ._notifications_mobile  {
+    ._notifications_mobile {
         display: block;
     }
     ._notifications_mobile ._notification_dropdown {
@@ -624,17 +623,17 @@
         top: inherit;
         height: 100%;
         visibility: visible;
-        opacity:1;
+        opacity: 1;
     }
 }
 /*Dekstop*/
-@media only screen and (min-width:1500px) and (max-width: 1700px){
+@media only screen and (min-width: 1500px) and (max-width: 1700px) {
     ._shape_three {
         right: 226px;
         width: 400px;
     }
-} 
-@media only screen and (min-width:1200px) and (max-width: 1499px){
+}
+@media only screen and (min-width: 1200px) and (max-width: 1499px) {
     ._shape_three {
         right: 0;
         width: 494px;
@@ -645,8 +644,8 @@
     ._shape_two {
         width: 450px;
     }
-} 
-@media(max-width:1199px) {
+}
+@media (max-width: 1199px) {
     ._notification_dropdown {
         left: -177px;
     }
@@ -716,7 +715,7 @@
     }
     /*---- Feed02 Css -------*/
     ._slider_image_none {
-        display:none;
+        display: none;
     }
     ._header_nav_light_image {
         padding: 0;
@@ -767,25 +766,25 @@
         margin: 0;
     }
     ._margin0 {
-        margin:0;
+        margin: 0;
     }
     ._chat_textarea {
         width: 100% !important;
     }
-} 
-@media only screen and (min-width:992px) and (max-width: 1199px) {
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
     ._custom_container {
         max-width: 1160px;
     }
     /*--- Feed Css -----*/
     ._title5 {
         font-size: 13px !important;
-    }    
+    }
     ._left_inner_area_suggest_info_box {
         align-items: flex-start;
-        margin:0 0 10px 0;
+        margin: 0 0 10px 0;
     }
-    ._title5{
+    ._title5 {
         font-size: 13px;
     }
     ._right_info_btn_grp {
@@ -839,7 +838,7 @@
     ._feed_right_inner_area_card_ppl_title {
         font-size: 12px;
     }
-    ._feed_right_inner_area_card_form_inpt::placeholder{
+    ._feed_right_inner_area_card_form_inpt::placeholder {
         font-size: 12px;
     }
     ._feed_right_inner_area_card_form_inpt {
@@ -862,7 +861,7 @@
         height: 204px;
     }
 }
-@media (max-width:1399px) {
+@media (max-width: 1399px) {
     ._layout_mode_swithing_btn {
         right: -50px;
     }
@@ -881,9 +880,6 @@
         padding: 12px 88px;
     }
     /*--- Registration Css -----*/
-    ._social_registration_bottom_txt_para {
-        font-size: 11px;
-    }
     ._social_registration_content_title {
         font-size: 22px;
     }
@@ -893,9 +889,6 @@
     }
     ._social_registration_form_check_label {
         font-size: 12px;
-    }
-    ._social_registration_bottom_txt_para {
-        font-size: 11px;
     }
     /*--- Feed Css -----*/
     ._left_inner_area_suggest_info_title {
@@ -963,9 +956,8 @@
         width: 100%;
     }
 }
-@media(min-width:1400px) and (max-width:1540px) {
+@media (min-width: 1400px) and (max-width: 1540px) {
     ._layout_mode_swithing_btn {
         right: -50px;
     }
 }
-  
