@@ -12,3 +12,33 @@ generator client {
 datasource db {
     provider = "postgresql"
 }
+
+model User {
+    id        String    @id
+    firstName String
+    lastName  String
+    email     String    @unique
+    password  String
+    image     String?
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+    sessions  Session[]
+
+    @@map("user")
+}
+
+model Session {
+    id        String   @id
+    expiresAt DateTime
+    token     String
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    ipAddress String?
+    userAgent String?
+    userId    String
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@unique([token])
+    @@index([userId])
+    @@map("session")
+}
