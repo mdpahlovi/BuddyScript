@@ -1,5 +1,9 @@
 import { useAppForm } from '@/components/form/form-context'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import type { SignInPayload } from '@/lib/api'
+import { authApi, SessionKey } from '@/lib/api'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { toast } from 'react-toastify'
 import { z } from 'zod'
 
 export const Route = createFileRoute('/__auth/login')({
@@ -13,6 +17,18 @@ const loginSchema = z.object({
 })
 
 function RouteComponent() {
+    const navigate = useNavigate()
+    const queryClient = useQueryClient()
+
+    const signIn = useMutation({
+        mutationFn: (payload: SignInPayload) => authApi.signIn(payload),
+        onSuccess: (result) => {
+            queryClient.setQueryData(SessionKey, result.data.data)
+            navigate({ to: '/' })
+        },
+        onError: (error) => toast.error(error.message),
+    })
+
     const form = useAppForm({
         defaultValues: {
             email: '',
@@ -23,7 +39,11 @@ function RouteComponent() {
             onChange: loginSchema,
         },
         onSubmit: async ({ value }) => {
-            console.log(value)
+            await signIn.mutateAsync({
+                email: value.email,
+                password: value.password,
+                rememberMe: value.rememberMe,
+            })
         },
     })
 
@@ -73,31 +93,37 @@ function RouteComponent() {
                                     className="_social_login_form"
                                 >
                                     <div className="row">
-                                        <form.AppField name="email">
-                                            {(field) => <field.FormInput type="email" label="Email" placeholder="Enter your email" />}
-                                        </form.AppField>
-                                        <form.AppField name="password">
-                                            {(field) => (
-                                                <field.FormInput type="password" label="Password" placeholder="Enter your password" />
-                                            )}
-                                        </form.AppField>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppField name="email">
+                                                {(field) => <field.FormInput type="email" label="Email" placeholder="Enter your email" />}
+                                            </form.AppField>
+                                        </div>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppField name="password">
+                                                {(field) => (
+                                                    <field.FormInput type="password" label="Password" placeholder="Enter your password" />
+                                                )}
+                                            </form.AppField>
+                                        </div>
                                     </div>
                                     <div className="row">
-                                        <div className="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                                        <div className="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                             <form.AppField name="rememberMe">
                                                 {(field) => <field.FormCheck label="Remember me" />}
                                             </form.AppField>
                                         </div>
-                                        <div className="col-lg-6 col-xl-6 col-md-6 col-sm-12">
+                                        <div className="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                             <div className="_social_login_form_left">
                                                 <p className="_social_login_form_left_para">Forgot password?</p>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="row">
-                                        <form.AppForm>
-                                            <form.FormSubmit label={(loading) => (loading ? 'Logging in...' : 'Login now')} />
-                                        </form.AppForm>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppForm>
+                                                <form.FormSubmit label={(loading) => (loading ? 'Logging in...' : 'Login now')} />
+                                            </form.AppForm>
+                                        </div>
                                     </div>
                                 </form>
                                 <div className="row">

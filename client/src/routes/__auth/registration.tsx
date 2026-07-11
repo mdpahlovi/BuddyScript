@@ -1,5 +1,9 @@
 import { useAppForm } from '@/components/form/form-context'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import type { SignupPayload } from '@/lib/api'
+import { authApi, SessionKey } from '@/lib/api'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { toast } from 'react-toastify'
 import { z } from 'zod'
 
 export const Route = createFileRoute('/__auth/registration')({
@@ -8,6 +12,8 @@ export const Route = createFileRoute('/__auth/registration')({
 
 const registrationSchema = z
     .object({
+        firstName: z.string().min(2, 'Enter your first name'),
+        lastName: z.string().min(2, 'Enter your last name'),
         email: z.email('Enter your email address'),
         password: z.string().min(6, 'Password must be at least 6 characters').max(32, 'Password must be at most 32 characters'),
         confirmPassword: z.string(),
@@ -19,8 +25,22 @@ const registrationSchema = z
     })
 
 function RouteComponent() {
+    const navigate = useNavigate()
+    const queryClient = useQueryClient()
+
+    const signUp = useMutation({
+        mutationFn: (payload: SignupPayload) => authApi.signUp(payload),
+        onSuccess: (result) => {
+            queryClient.setQueryData(SessionKey, result.data.data)
+            navigate({ to: '/' })
+        },
+        onError: (error) => toast.error(error.message),
+    })
+
     const form = useAppForm({
         defaultValues: {
+            firstName: '',
+            lastName: '',
             email: '',
             password: '',
             confirmPassword: '',
@@ -30,7 +50,12 @@ function RouteComponent() {
             onChange: registrationSchema,
         },
         onSubmit: async ({ value }) => {
-            console.log(value)
+            await signUp.mutateAsync({
+                firstName: value.firstName,
+                lastName: value.lastName,
+                email: value.email,
+                password: value.password,
+            })
         },
     })
 
@@ -84,35 +109,57 @@ function RouteComponent() {
                                     className="_social_registration_form"
                                 >
                                     <div className="row">
-                                        <form.AppField name="email">
-                                            {(field) => <field.FormInput type="email" label="Email" placeholder="Enter your email" />}
-                                        </form.AppField>
-                                        <form.AppField name="password">
-                                            {(field) => (
-                                                <field.FormInput type="password" label="Password" placeholder="Enter your password" />
-                                            )}
-                                        </form.AppField>
-                                        <form.AppField name="confirmPassword">
-                                            {(field) => (
-                                                <field.FormInput
-                                                    type="password"
-                                                    label="Repeat Password"
-                                                    placeholder="Re-enter your password"
-                                                />
-                                            )}
-                                        </form.AppField>
+                                        <div className="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                            <form.AppField name="firstName">
+                                                {(field) => (
+                                                    <field.FormInput type="text" label="First Name" placeholder="Enter your first name" />
+                                                )}
+                                            </form.AppField>
+                                        </div>
+                                        <div className="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                            <form.AppField name="lastName">
+                                                {(field) => (
+                                                    <field.FormInput type="text" label="Last Name" placeholder="Enter your last name" />
+                                                )}
+                                            </form.AppField>
+                                        </div>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppField name="email">
+                                                {(field) => <field.FormInput type="email" label="Email" placeholder="Enter your email" />}
+                                            </form.AppField>
+                                        </div>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppField name="password">
+                                                {(field) => (
+                                                    <field.FormInput type="password" label="Password" placeholder="Enter your password" />
+                                                )}
+                                            </form.AppField>
+                                        </div>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppField name="confirmPassword">
+                                                {(field) => (
+                                                    <field.FormInput
+                                                        type="password"
+                                                        label="Repeat Password"
+                                                        placeholder="Re-enter your password"
+                                                    />
+                                                )}
+                                            </form.AppField>
+                                        </div>
                                     </div>
                                     <div className="row">
-                                        <div className="col-lg-12 col-md-12 col-xl-12 col-sm-12">
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
                                             <form.AppField name="terms">
                                                 {(field) => <field.FormCheck label="I agree to terms & conditions" />}
                                             </form.AppField>
                                         </div>
                                     </div>
                                     <div className="row">
-                                        <form.AppForm>
-                                            <form.FormSubmit label={(loading) => (loading ? 'Registering...' : 'Registration')} />
-                                        </form.AppForm>
+                                        <div className="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                            <form.AppForm>
+                                                <form.FormSubmit label={(loading) => (loading ? 'Registering...' : 'Registration')} />
+                                            </form.AppForm>
+                                        </div>
                                     </div>
                                 </form>
                                 <div className="row">
