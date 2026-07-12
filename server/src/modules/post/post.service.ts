@@ -17,20 +17,6 @@ const POST_INCLUDES: Prisma.PostInclude = {
             image: true,
         },
     },
-    likes: {
-        include: {
-            user: {
-                select: {
-                    id: true,
-                    firstName: true,
-                    lastName: true,
-                    image: true,
-                },
-            },
-        },
-        orderBy: { createdAt: 'desc' },
-        take: 6,
-    },
 };
 
 @Injectable()

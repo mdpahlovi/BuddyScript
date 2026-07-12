@@ -23,18 +23,6 @@ export interface Post {
         lastName: string
         image: string
     }
-    likes: {
-        userId: string
-        postId: string
-        type: 'LIKE' | 'LOVE' | 'HAHA' | 'WOW' | 'SAD' | 'ANGRY'
-        createdAt: string
-        user: {
-            id: string
-            firstName: string
-            lastName: string
-            image: string
-        }
-    }[]
 }
 
 export const postApi = {
@@ -56,4 +44,6 @@ export const postApi = {
             },
         })
     },
+
+    list: (query?: { page?: number; limit?: number }) => axios.get<AxiosResponse<Post[], true>>('/post', { params: query }),
 }

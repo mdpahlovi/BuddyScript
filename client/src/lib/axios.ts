@@ -4,7 +4,23 @@ const BASE_URL = import.meta.env.VITE_APP_SERVER
 const baseAxios = axios.create({ baseURL: `${BASE_URL}/api/v1`, withCredentials: true })
 
 export type ErrorResponse = { status: number; message: string }
-export type AxiosResponse<T> = { status: number; message: string; data: T }
+export type AxiosResponse<T, TWithMeta extends boolean = false> = TWithMeta extends true
+    ? {
+          status: number
+          message: string
+          data: T
+          meta: {
+              total: number
+              page: number
+              limit: number
+              totalPages: number
+          }
+      }
+    : {
+          status: number
+          message: string
+          data: T
+      }
 
 baseAxios.interceptors.response.use(
     function (res) {

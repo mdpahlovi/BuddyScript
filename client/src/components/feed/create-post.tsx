@@ -1,9 +1,12 @@
 import { postApi } from '@/lib/api'
+import { resolveUserImage } from '@/lib/utils'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useRouteContext } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 
 export function CreatePost() {
+    const { user } = useRouteContext({ from: '/__main/' })
     const [content, setContent] = useState('')
     const [image, setImage] = useState<File | null>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -49,7 +52,7 @@ export function CreatePost() {
         <div className="_feed_inner_text_area  _b_radious6 _padd_b24 _padd_t24 _padd_r24 _padd_l24 _mar_b16">
             <div className="_feed_inner_text_area_box">
                 <div className="_feed_inner_text_area_box_image">
-                    <img src="assets/images/txt_img.png" alt="Image" className="_txt_img" />
+                    <img src={resolveUserImage(user)} alt="Image" className="_txt_img" />
                 </div>
                 <div className="form-floating _feed_inner_text_area_box_form ">
                     <textarea

@@ -28,18 +28,3 @@ document.addEventListener('click', (e) => {
         profileDropdown.classList.remove('show')
     }
 })
-
-// Custom Dropdown for timeline
-let isDropTimelineShow = false
-document.addEventListener('click', (e) => {
-    const btn = e.target.closest('#_timeline_show_drop_btn')
-    if (!btn) return
-    const timelineDropdown = document.querySelector('#_timeline_drop')
-    if (!timelineDropdown) return
-    isDropTimelineShow = !isDropTimelineShow
-    if (isDropTimelineShow) {
-        timelineDropdown.classList.add('show')
-    } else {
-        timelineDropdown.classList.remove('show')
-    }
-})
