@@ -1,8 +1,8 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import type { Request, Response } from 'express';
 import { PrismaService } from 'src/common/services/prisma.service';
-import { RedisService } from 'src/common/services/redis.service';
 import { IS_PUBLIC_KEY } from 'src/modules/auth/decorators/public.decorator';
 import { UserSession } from 'src/modules/auth/decorators/session.decorator';
 
@@ -23,7 +23,7 @@ export class SessionGuard implements CanActivate {
     constructor(
         private readonly reflector: Reflector,
         private readonly prisma: PrismaService,
-        private readonly redis: RedisService,
+        private readonly configService: ConfigService,
     ) {}
 
     async canActivate(context: ExecutionContext): Promise<boolean> {

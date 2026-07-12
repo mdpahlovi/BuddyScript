@@ -7,6 +7,13 @@ export interface AppConfig {
     databaseUrl: string;
 
     redisUrl: string;
+
+    auth: {
+        secret: string;
+        cookieName: string;
+        cookieSecure: boolean;
+        cookieSameSite: 'lax' | 'strict' | 'none';
+    };
 }
 
 export default (): AppConfig => ({
@@ -18,4 +25,11 @@ export default (): AppConfig => ({
     databaseUrl: process.env.DATABASE_URL!,
 
     redisUrl: process.env.REDIS_URL!,
+
+    auth: {
+        secret: process.env.AUTH_SECRET!,
+        cookieName: process.env.AUTH_COOKIE_NAME ?? 'app_session',
+        cookieSecure: (process.env.AUTH_COOKIE_SECURE ?? (process.env.NODE_ENV === 'production' ? 'true' : 'false')) === 'true',
+        cookieSameSite: (process.env.AUTH_COOKIE_SAMESITE ?? 'lax') as 'lax' | 'strict' | 'none',
+    },
 });

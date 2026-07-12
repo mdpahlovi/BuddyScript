@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Response } from 'express';
 import { PrismaService } from 'src/common/services/prisma.service';
-import { RedisService } from 'src/common/services/redis.service';
 import type { UserSession } from 'src/modules/auth/decorators/session.decorator';
 import type { SignInDto } from './dto/sign-in.dto';
 import type { SignUpDto } from './dto/sign-up.dto';
@@ -10,7 +10,7 @@ import type { SignUpDto } from './dto/sign-up.dto';
 export class AuthService {
     constructor(
         private readonly prisma: PrismaService,
-        private readonly redis: RedisService,
+        private readonly configService: ConfigService,
     ) {}
 
     async signUp(dto: SignUpDto): Promise<{ data: UserSession }> {}
