@@ -1,9 +1,12 @@
 import type { AxiosResponse } from '@/lib/axios'
 import axios from '@/lib/axios'
+import type { Like, LikeType } from './like'
+
+type PostVisibility = 'PUBLIC' | 'PRIVATE'
 
 export interface CreatePostPayload {
     content?: string
-    visibility?: 'PUBLIC' | 'PRIVATE'
+    visibility?: PostVisibility
     image?: File | null
 }
 
@@ -12,7 +15,7 @@ export interface Post {
     userId: string
     content: string | null
     image: string | null
-    visibility: 'PUBLIC' | 'PRIVATE'
+    visibility: PostVisibility
     likeCount: number
     commentCount: number
     createdAt: string
@@ -21,9 +24,15 @@ export interface Post {
         id: string
         firstName: string
         lastName: string
-        image: string
+        image: string | null
     }
+    likes?: Like[]
+    userLikeType?: LikeType | null
 }
+
+export const PostsKey = ['posts']
+
+export type PostsData = Awaited<ReturnType<typeof postApi.list>>
 
 export const postApi = {
     create: (payload: CreatePostPayload) => {

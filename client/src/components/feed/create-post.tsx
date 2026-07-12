@@ -1,4 +1,4 @@
-import { postApi } from '@/lib/api'
+import { postApi, PostsKey } from '@/lib/api'
 import { resolveUserImage } from '@/lib/utils'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouteContext } from '@tanstack/react-router'
@@ -21,7 +21,7 @@ export function CreatePost() {
                 fileInputRef.current.value = ''
             }
             toast.success('Post created successfully')
-            queryClient.invalidateQueries({ queryKey: ['posts'] })
+            queryClient.invalidateQueries({ queryKey: PostsKey })
         },
         onError: (error) => {
             toast.error('Failed to create post')

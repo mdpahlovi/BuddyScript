@@ -1,6 +1,6 @@
 import { CreatePost } from '@/components/feed/create-post'
 import { PostCard } from '@/components/feed/post-card'
-import { authApi, postApi, SessionKey } from '@/lib/api'
+import { authApi, postApi, PostsKey, SessionKey } from '@/lib/api'
 import { resolveUserImage } from '@/lib/utils'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
@@ -25,7 +25,7 @@ function RouteComponent() {
     })
 
     const { data } = useQuery({
-        queryKey: ['posts'],
+        queryKey: PostsKey,
         queryFn: () => postApi.list(),
     })
 

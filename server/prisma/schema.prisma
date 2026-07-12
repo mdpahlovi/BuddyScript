@@ -110,6 +110,8 @@ model PostLike {
     post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
 
     @@id([userId, postId])
+    @@index([postId, createdAt])
+    @@index([userId])
     @@map("post_like")
 }
 
@@ -123,5 +125,7 @@ model CommentLike {
     comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
 
     @@id([userId, commentId])
+    @@index([commentId, createdAt])
+    @@index([userId])
     @@map("comment_like")
 }

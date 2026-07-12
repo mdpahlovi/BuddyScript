@@ -90,7 +90,23 @@ export class PostService {
         const [posts, total] = await Promise.all([
             this.prisma.post.findMany({
                 where,
-                include: POST_INCLUDES,
+                include: {
+                    user: POST_INCLUDES.user,
+                    likes: {
+                        take: 3,
+                        orderBy: { createdAt: 'desc' },
+                        include: {
+                            user: {
+                                select: {
+                                    id: true,
+                                    firstName: true,
+                                    lastName: true,
+                                    image: true,
+                                },
+                            },
+                        },
+                    },
+                },
                 orderBy: { createdAt: 'desc' },
                 skip,
                 take: limit,
@@ -98,8 +114,20 @@ export class PostService {
             this.prisma.post.count({ where }),
         ]);
 
+        const myLikes = await this.prisma.postLike.findMany({
+            where: { userId, postId: { in: posts.map((p) => p.id) } },
+            select: { postId: true, type: true },
+        });
+        const myLikeMap = new Map(myLikes.map((l) => [l.postId, l.type]));
+
+        const data = posts.map(({ likes, ...rest }) => ({
+            ...rest,
+            likes,
+            userLikeType: myLikeMap.get(rest.id) ?? null,
+        }));
+
         return {
-            data: posts,
+            data,
             meta: {
                 total,
                 page,

@@ -1832,16 +1832,9 @@
 ._time_img {
     border-radius: 6px;
 }
-._react_img1 {
-    max-width: 32px;
-    background: var(--color3);
-    border: 1px solid var(--bg2);
-    border-radius: 40px;
-    cursor: pointer;
-    height: 32px;
-}
 ._react_img {
-    max-width: 32px;
+    width: 32px;
+    height: 32px;
     margin: 0 0 0 -16px;
     background: var(--color3);
     border: 1px solid var(--bg2);
@@ -1937,11 +1930,13 @@
     background: transparent;
     border: none;
 }
+._feed_inner_timeline_reaction_link svg {
+    width: 18px;
+    height: 18px;
+    margin: 0 8px 0 0;
+}
 ._feed_reaction:hover {
     background: #e4f1fd;
-}
-._feed_inner_timeline_reaction_emoji_link span svg {
-    margin: 0 8px 0 0;
 }
 ._feed_reaction_active {
     background: #e4f1fd !important;
@@ -3428,9 +3423,6 @@
 }
 ._dark_wrapper ._textarea {
     color: var(--bg2);
-}
-._dark_wrapper ._react_img1 {
-    border: 2px solid var(--bg5);
 }
 ._dark_wrapper ._feed_inner_comment_box {
     background: var(--bg6);
@@ -6044,3 +6036,82 @@ button._nav_dropdown_link {
     margin: 0 6px 0 0;
 }
 /*--- chat mobile seetings css end ----*/
+
+/*--- Reaction popup css start ----*/
+._reaction_wrapper {
+    position: relative;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1;
+    flex: 1 1;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+._reaction_popup_box {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 6px;
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+    animation: scaleIn 0.2s ease-out forwards;
+    border: 1px solid #e1e1e1;
+}
+
+._reaction_popup_box ._feed_inner_timeline_reaction_link span._mar_l4 {
+    display: none;
+}
+
+._reaction_popup_item {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 26px;
+    line-height: 1;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+._reaction_popup_item:hover {
+    transform: scale(1.25) translateY(-2px);
+}
+
+._reaction_popup_item svg {
+    width: 1em;
+    height: 1em;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+._dark_wrapper ._reaction_popup_box {
+    background: #11263c;
+    border-color: #1b3a57;
+}
+
+/*--- Reaction popup css end ----*/
