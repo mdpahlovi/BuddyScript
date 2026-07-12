@@ -1,6 +1,6 @@
 import { authApi, SessionKey } from '@/lib/api'
 import { queryClient } from '@/main'
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/__main')({
     beforeLoad: async () => {
@@ -19,5 +19,5 @@ export const Route = createFileRoute('/__main')({
 })
 
 function RouteComponent() {
-    return <div>Hello "/__main"!</div>
+    return <Outlet />
 }

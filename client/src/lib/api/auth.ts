@@ -33,7 +33,7 @@ export interface SignupPayload {
 export const authApi = {
     signIn: (payload: SignInPayload) => axios.post<AxiosResponse<Session>>('/auth/sign-in', payload),
 
-    signUp: (payload: SignupPayload) => axios.post<AxiosResponse<Session>>('/auth/sign-up', payload),
+    signUp: (payload: SignupPayload) => axios.post<AxiosResponse<Session['user']>>('/auth/sign-up', payload),
 
     signOut: () => axios.post('/auth/sign-out'),
 

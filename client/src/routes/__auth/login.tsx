@@ -23,7 +23,7 @@ function RouteComponent() {
     const signIn = useMutation({
         mutationFn: (payload: SignInPayload) => authApi.signIn(payload),
         onSuccess: (result) => {
-            queryClient.setQueryData(SessionKey, result.data.data)
+            queryClient.setQueryData(SessionKey, result)
             navigate({ to: '/' })
         },
         onError: (error) => toast.error(error.message),

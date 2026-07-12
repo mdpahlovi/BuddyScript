@@ -20,9 +20,11 @@ async function bootstrap() {
     // Cookie parser
     app.use(cookieParser());
 
-    // CORS
+    // CORS — `ORIGINS=*` allows every origin; otherwise an explicit allowlist.
+    const rawOrigins = configService.getOrThrow<string[]>('origins');
+    const allowAll = rawOrigins.includes('*');
     app.enableCors({
-        origin: configService.getOrThrow<string[]>('origins'),
+        origin: allowAll ? true : rawOrigins,
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
         credentials: true,
     });

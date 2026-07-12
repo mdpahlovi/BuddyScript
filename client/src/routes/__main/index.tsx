@@ -1,10 +1,27 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { authApi, SessionKey } from '@/lib/api'
+import { resolveUserImage } from '@/lib/utils'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { toast } from 'react-toastify'
 
 export const Route = createFileRoute('/__main/')({
     component: RouteComponent,
 })
 
 function RouteComponent() {
+    const { user } = Route.useRouteContext()
+    const navigate = useNavigate()
+    const queryClient = useQueryClient()
+
+    const signOut = useMutation({
+        mutationFn: authApi.signOut,
+        onSuccess: async () => {
+            queryClient.setQueryData(SessionKey, null)
+            navigate({ to: '/' })
+        },
+        onError: (error) => toast.error(error.message),
+    })
+
     return (
         <div className="_layout _layout_main_wrapper">
             {/* <!--Switching Btn Start--> */}
@@ -26,7 +43,7 @@ function RouteComponent() {
                             <circle cx="12" cy="12" r="4.389" stroke="#fff" transform="rotate(-90 12 12)" />
                             <path
                                 stroke="#fff"
-                                stroke-linecap="round"
+                                strokeLinecap="round"
                                 d="M3.444 12H1M23 12h-2.444M5.95 5.95L4.222 4.22M19.778 19.779L18.05 18.05M12 3.444V1M12 23v-2.445M18.05 5.95l1.728-1.729M4.222 19.779L5.95 18.05"
                             />
                         </svg>
@@ -67,7 +84,7 @@ function RouteComponent() {
                                         viewBox="0 0 17 17"
                                     >
                                         <circle cx="7" cy="7" r="6" stroke="#666" />
-                                        <path stroke="#666" stroke-linecap="round" d="M16 16l-3-3" />
+                                        <path stroke="#666" strokeLinecap="round" d="M16 16l-3-3" />
                                     </svg>
                                     <input
                                         className="form-control me-2 _inpt1"
@@ -84,17 +101,17 @@ function RouteComponent() {
                                             <path
                                                 className="_home_active"
                                                 stroke="#000"
-                                                stroke-width="1.5"
-                                                stroke-opacity=".6"
+                                                strokeWidth="1.5"
+                                                strokeOpacity=".6"
                                                 d="M1 9.924c0-1.552 0-2.328.314-3.01.313-.682.902-1.187 2.08-2.196l1.143-.98C6.667 1.913 7.732 1 9 1c1.268 0 2.333.913 4.463 2.738l1.142.98c1.179 1.01 1.768 1.514 2.081 2.196.314.682.314 1.458.314 3.01v4.846c0 2.155 0 3.233-.67 3.902-.669.67-1.746.67-3.901.67H5.57c-2.155 0-3.232 0-3.902-.67C1 18.002 1 16.925 1 14.77V9.924z"
                                             />
                                             <path
                                                 className="_home_active"
                                                 stroke="#000"
-                                                stroke-opacity=".6"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="1.5"
+                                                strokeOpacity=".6"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeWidth="1.5"
                                                 d="M11.857 19.341v-5.857a1 1 0 00-1-1H7.143a1 1 0 00-1 1v5.857"
                                             />
                                         </svg>
@@ -105,10 +122,10 @@ function RouteComponent() {
                                         <svg xmlns="http://www.w3.org/2000/svg" width="26" height="20" fill="none" viewBox="0 0 26 20">
                                             <path
                                                 fill="#000"
-                                                fill-opacity=".6"
-                                                fill-rule="evenodd"
+                                                fillOpacity=".6"
+                                                fillRule="evenodd"
                                                 d="M12.79 12.15h.429c2.268.015 7.45.243 7.45 3.732 0 3.466-5.002 3.692-7.415 3.707h-.894c-2.268-.015-7.452-.243-7.452-3.727 0-3.47 5.184-3.697 7.452-3.711l.297-.001h.132zm0 1.75c-2.792 0-6.12.34-6.12 1.962 0 1.585 3.13 1.955 5.864 1.976l.255.002c2.792 0 6.118-.34 6.118-1.958 0-1.638-3.326-1.982-6.118-1.982zm9.343-2.224c2.846.424 3.444 1.751 3.444 2.79 0 .636-.251 1.794-1.931 2.43a.882.882 0 01-1.137-.506.873.873 0 01.51-1.13c.796-.3.796-.633.796-.793 0-.511-.654-.868-1.944-1.06a.878.878 0 01-.741-.996.886.886 0 011.003-.735zm-17.685.735a.878.878 0 01-.742.997c-1.29.19-1.944.548-1.944 1.059 0 .16 0 .491.798.793a.873.873 0 01-.314 1.693.897.897 0 01-.313-.057C.25 16.259 0 15.1 0 14.466c0-1.037.598-2.366 3.446-2.79.485-.06.929.257 1.002.735zM12.789 0c2.96 0 5.368 2.392 5.368 5.33 0 2.94-2.407 5.331-5.368 5.331h-.031a5.329 5.329 0 01-3.782-1.57 5.253 5.253 0 01-1.553-3.764C7.423 2.392 9.83 0 12.789 0zm0 1.75c-1.987 0-3.604 1.607-3.604 3.58a3.526 3.526 0 001.04 2.527 3.58 3.58 0 002.535 1.054l.03.875v-.875c1.987 0 3.605-1.605 3.605-3.58S14.777 1.75 12.789 1.75zm7.27-.607a4.222 4.222 0 013.566 4.172c-.004 2.094-1.58 3.89-3.665 4.181a.88.88 0 01-.994-.745.875.875 0 01.75-.989 2.494 2.494 0 002.147-2.45 2.473 2.473 0 00-2.09-2.443.876.876 0 01-.726-1.005.881.881 0 011.013-.721zm-13.528.72a.876.876 0 01-.726 1.006 2.474 2.474 0 00-2.09 2.446A2.493 2.493 0 005.86 7.762a.875.875 0 11-.243 1.734c-2.085-.29-3.66-2.087-3.664-4.179 0-2.082 1.5-3.837 3.566-4.174a.876.876 0 011.012.72z"
-                                                clip-rule="evenodd"
+                                                clipRule="evenodd"
                                             />
                                         </svg>
                                     </a>
@@ -118,10 +135,10 @@ function RouteComponent() {
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="22" fill="none" viewBox="0 0 20 22">
                                             <path
                                                 fill="#000"
-                                                fill-opacity=".6"
-                                                fill-rule="evenodd"
+                                                fillOpacity=".6"
+                                                fillRule="evenodd"
                                                 d="M7.547 19.55c.533.59 1.218.915 1.93.915.714 0 1.403-.324 1.938-.916a.777.777 0 011.09-.056c.318.284.344.77.058 1.084-.832.917-1.927 1.423-3.086 1.423h-.002c-1.155-.001-2.248-.506-3.077-1.424a.762.762 0 01.057-1.083.774.774 0 011.092.057zM9.527 0c4.58 0 7.657 3.543 7.657 6.85 0 1.702.436 2.424.899 3.19.457.754.976 1.612.976 3.233-.36 4.14-4.713 4.478-9.531 4.478-4.818 0-9.172-.337-9.528-4.413-.003-1.686.515-2.544.973-3.299l.161-.27c.398-.679.737-1.417.737-2.918C1.871 3.543 4.948 0 9.528 0zm0 1.535c-3.6 0-6.11 2.802-6.11 5.316 0 2.127-.595 3.11-1.12 3.978-.422.697-.755 1.247-.755 2.444.173 1.93 1.455 2.944 7.986 2.944 6.494 0 7.817-1.06 7.988-3.01-.003-1.13-.336-1.681-.757-2.378-.526-.868-1.12-1.851-1.12-3.978 0-2.514-2.51-5.316-6.111-5.316z"
-                                                clip-rule="evenodd"
+                                                clipRule="evenodd"
                                             />
                                         </svg>
                                         <span className="_counting">6</span>
@@ -443,10 +460,10 @@ function RouteComponent() {
                                         <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" fill="none" viewBox="0 0 23 22">
                                             <path
                                                 fill="#000"
-                                                fill-opacity=".6"
-                                                fill-rule="evenodd"
+                                                fillOpacity=".6"
+                                                fillRule="evenodd"
                                                 d="M11.43 0c2.96 0 5.743 1.143 7.833 3.22 4.32 4.29 4.32 11.271 0 15.562C17.145 20.886 14.293 22 11.405 22c-1.575 0-3.16-.33-4.643-1.012-.437-.174-.847-.338-1.14-.338-.338.002-.793.158-1.232.308-.9.307-2.022.69-2.852-.131-.826-.822-.445-1.932-.138-2.826.152-.44.307-.895.307-1.239 0-.282-.137-.642-.347-1.161C-.57 11.46.322 6.47 3.596 3.22A11.04 11.04 0 0111.43 0zm0 1.535A9.5 9.5 0 004.69 4.307a9.463 9.463 0 00-1.91 10.686c.241.592.474 1.17.474 1.77 0 .598-.207 1.201-.39 1.733-.15.439-.378 1.1-.231 1.245.143.147.813-.085 1.255-.235.53-.18 1.133-.387 1.73-.391.597 0 1.161.225 1.758.463 3.655 1.679 7.98.915 10.796-1.881 3.716-3.693 3.716-9.7 0-13.391a9.5 9.5 0 00-6.74-2.77zm4.068 8.867c.57 0 1.03.458 1.03 1.024 0 .566-.46 1.023-1.03 1.023a1.023 1.023 0 11-.01-2.047h.01zm-4.131 0c.568 0 1.03.458 1.03 1.024 0 .566-.462 1.023-1.03 1.023a1.03 1.03 0 01-1.035-1.024c0-.566.455-1.023 1.025-1.023h.01zm-4.132 0c.568 0 1.03.458 1.03 1.024 0 .566-.462 1.023-1.03 1.023a1.022 1.022 0 11-.01-2.047h.01z"
-                                                clip-rule="evenodd"
+                                                clipRule="evenodd"
                                             />
                                         </svg>{' '}
                                         <span className="_counting">2</span>
@@ -455,10 +472,10 @@ function RouteComponent() {
                             </ul>
                             <div className="_header_nav_profile">
                                 <div className="_header_nav_profile_image">
-                                    <img src="assets/images/profile.png" alt="Image" className="_nav_profile_img" />
+                                    <img src={resolveUserImage(user)} alt="Image" className="_nav_profile_img" />
                                 </div>
                                 <div className="_header_nav_dropdown">
-                                    <p className="_header_nav_para">Dylan Field</p>
+                                    <p className="_header_nav_para">{user.firstName + ' ' + user.lastName}</p>
                                     <button id="_profile_drop_show_btn" className="_header_nav_dropdown_btn _dropdown_toggle" type="button">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" fill="none" viewBox="0 0 10 6">
                                             <path
@@ -472,10 +489,10 @@ function RouteComponent() {
                                 <div id="_prfoile_drop" className="_nav_profile_dropdown _profile_dropdown">
                                     <div className="_nav_profile_dropdown_info">
                                         <div className="_nav_profile_dropdown_image">
-                                            <img src="assets/images/profile.png" alt="Image" className="_nav_drop_img" />
+                                            <img src={resolveUserImage(user)} alt="Image" className="_nav_drop_img" />
                                         </div>
                                         <div className="_nav_profile_dropdown_info_txt">
-                                            <h4 className="_nav_dropdown_title">Dylan Field</h4>
+                                            <h4 className="_nav_dropdown_title">{user.firstName + ' ' + user.lastName}</h4>
                                             <a href="profile.html" className="_nav_drop_profile">
                                                 View Profile
                                             </a>
@@ -532,16 +549,16 @@ function RouteComponent() {
                                                         >
                                                             <path
                                                                 stroke="#377DFF"
-                                                                stroke-linecap="round"
-                                                                stroke-linejoin="round"
-                                                                stroke-width="1.5"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                                strokeWidth="1.5"
                                                                 d="M10 19a9 9 0 100-18 9 9 0 000 18z"
                                                             />
                                                             <path
                                                                 stroke="#377DFF"
-                                                                stroke-linecap="round"
-                                                                stroke-linejoin="round"
-                                                                stroke-width="1.5"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                                strokeWidth="1.5"
                                                                 d="M7.38 7.3a2.7 2.7 0 015.248.9c0 1.8-2.7 2.7-2.7 2.7M10 14.5h.009"
                                                             />
                                                         </svg>
@@ -566,7 +583,7 @@ function RouteComponent() {
                                             </a>
                                         </li>
                                         <li className="_nav_dropdown_list_item">
-                                            <a href="#0" className="_nav_dropdown_link">
+                                            <button onClick={() => signOut.mutate()} className="_nav_dropdown_link">
                                                 <div className="_nav_drop_info">
                                                     <span>
                                                         <svg
@@ -578,14 +595,14 @@ function RouteComponent() {
                                                         >
                                                             <path
                                                                 stroke="#377DFF"
-                                                                stroke-linecap="round"
-                                                                stroke-linejoin="round"
-                                                                stroke-width="1.5"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                                strokeWidth="1.5"
                                                                 d="M6.667 18H2.889A1.889 1.889 0 011 16.111V2.89A1.889 1.889 0 012.889 1h3.778M13.277 14.222L18 9.5l-4.723-4.722M18 9.5H6.667"
                                                             />
                                                         </svg>
                                                     </span>
-                                                    Log Out
+                                                    {signOut.isPending ? 'Logging out...' : 'Log Out'}
                                                 </div>
                                                 <button type="submit" className="_nav_drop_btn_link">
                                                     <svg
@@ -602,7 +619,7 @@ function RouteComponent() {
                                                         />
                                                     </svg>
                                                 </button>
-                                            </a>
+                                            </button>
                                         </li>
                                     </ul>
                                 </div>
@@ -635,7 +652,7 @@ function RouteComponent() {
                                                             viewBox="0 0 17 17"
                                                         >
                                                             <circle cx="7" cy="7" r="6" stroke="#666" />
-                                                            <path stroke="#666" stroke-linecap="round" d="M16 16l-3-3" />
+                                                            <path stroke="#666" strokeLinecap="round" d="M16 16l-3-3" />
                                                         </svg>
                                                     </a>
                                                 </form>
@@ -643,7 +660,7 @@ function RouteComponent() {
 												<form action="/mobileMenu.html">
 													<button type="submit" className="_header_mobile_btn_link" value="go to mobile menu">
 														<svg xmlns="http://www.w3.org/2000/svg" width="18" height="14" fill="none" viewBox="0 0 18 14">
-															<path stroke="#666" stroke-linecap="round" stroke-width="1.5" d="M1 1h16M1 7h16M1 13h16"/>
+															<path stroke="#666" strokeLinecap="round" strokeWidth="1.5" d="M1 1h16M1 7h16M1 13h16"/>
 														</svg>													  
 													</button>
 												</form>
@@ -679,17 +696,17 @@ function RouteComponent() {
                                                     <path
                                                         className="_mobile_svg"
                                                         fill="#000"
-                                                        fill-opacity=".6"
+                                                        fillOpacity=".6"
                                                         stroke="#666666"
-                                                        stroke-width="1.5"
+                                                        strokeWidth="1.5"
                                                         d="M1 13.042c0-2.094 0-3.141.431-4.061.432-.92 1.242-1.602 2.862-2.965l1.571-1.321C8.792 2.232 10.256 1 12 1c1.744 0 3.208 1.232 6.136 3.695l1.572 1.321c1.62 1.363 2.43 2.044 2.86 2.965.432.92.432 1.967.432 4.06v6.54c0 2.908 0 4.362-.92 5.265-.921.904-2.403.904-5.366.904H7.286c-2.963 0-4.445 0-5.365-.904C1 23.944 1 22.49 1 19.581v-6.54z"
                                                     />
                                                     <path
                                                         fill="#fff"
                                                         stroke="#fff"
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        stroke-width="2"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        strokeWidth="2"
                                                         d="M9.07 18.497h5.857v7.253H9.07v-7.253z"
                                                     />
                                                 </svg>
@@ -707,10 +724,10 @@ function RouteComponent() {
                                                     <path
                                                         className="_dark_svg"
                                                         fill="#000"
-                                                        fill-opacity=".6"
-                                                        fill-rule="evenodd"
+                                                        fillOpacity=".6"
+                                                        fillRule="evenodd"
                                                         d="M13.334 12.405h.138l.31.001c2.364.015 7.768.247 7.768 3.81 0 3.538-5.215 3.769-7.732 3.784h-.932c-2.364-.015-7.77-.247-7.77-3.805 0-3.543 5.405-3.774 7.77-3.789l.31-.001h.138zm0 1.787c-2.91 0-6.38.348-6.38 2.003 0 1.619 3.263 1.997 6.114 2.018l.266.001c2.91 0 6.379-.346 6.379-1.998 0-1.673-3.469-2.024-6.38-2.024zm9.742-2.27c2.967.432 3.59 1.787 3.59 2.849 0 .648-.261 1.83-2.013 2.48a.953.953 0 01-.327.058.919.919 0 01-.858-.575.886.886 0 01.531-1.153c.83-.307.83-.647.83-.81 0-.522-.682-.886-2.027-1.082a.9.9 0 01-.772-1.017c.074-.488.54-.814 1.046-.75zm-18.439.75a.9.9 0 01-.773 1.017c-1.345.196-2.027.56-2.027 1.082 0 .163 0 .501.832.81a.886.886 0 01.531 1.153.92.92 0 01-.858.575.953.953 0 01-.327-.058C.262 16.6 0 15.418 0 14.77c0-1.06.623-2.417 3.592-2.85.506-.061.97.263 1.045.751zM13.334 0c3.086 0 5.596 2.442 5.596 5.442 0 3.001-2.51 5.443-5.596 5.443H13.3a5.616 5.616 0 01-3.943-1.603A5.308 5.308 0 017.74 5.439C7.739 2.442 10.249 0 13.334 0zm0 1.787c-2.072 0-3.758 1.64-3.758 3.655-.003.977.381 1.89 1.085 2.58a3.772 3.772 0 002.642 1.076l.03.894v-.894c2.073 0 3.76-1.639 3.76-3.656 0-2.015-1.687-3.655-3.76-3.655zm7.58-.62c2.153.344 3.717 2.136 3.717 4.26-.004 2.138-1.647 3.972-3.82 4.269a.911.911 0 01-1.036-.761.897.897 0 01.782-1.01c1.273-.173 2.235-1.248 2.237-2.501 0-1.242-.916-2.293-2.179-2.494a.897.897 0 01-.756-1.027.917.917 0 011.055-.736zM6.81 1.903a.897.897 0 01-.757 1.027C4.79 3.13 3.874 4.182 3.874 5.426c.002 1.251.963 2.327 2.236 2.5.503.067.853.519.783 1.008a.912.912 0 01-1.036.762c-2.175-.297-3.816-2.131-3.82-4.267 0-2.126 1.563-3.918 3.717-4.262.515-.079.972.251 1.055.736z"
-                                                        clip-rule="evenodd"
+                                                        clipRule="evenodd"
                                                     />
                                                 </svg>
                                             </a>
@@ -727,10 +744,10 @@ function RouteComponent() {
                                                     <path
                                                         className="_dark_svg"
                                                         fill="#000"
-                                                        fill-opacity=".6"
-                                                        fill-rule="evenodd"
+                                                        fillOpacity=".6"
+                                                        fillRule="evenodd"
                                                         d="M10.17 23.46c.671.709 1.534 1.098 2.43 1.098.9 0 1.767-.39 2.44-1.099.36-.377.976-.407 1.374-.067.4.34.432.923.073 1.3-1.049 1.101-2.428 1.708-3.886 1.708h-.003c-1.454-.001-2.831-.608-3.875-1.71a.885.885 0 01.072-1.298 1.01 1.01 0 011.374.068zM12.663 0c5.768 0 9.642 4.251 9.642 8.22 0 2.043.549 2.909 1.131 3.827.576.906 1.229 1.935 1.229 3.88-.453 4.97-5.935 5.375-12.002 5.375-6.067 0-11.55-.405-11.998-5.296-.004-2.024.649-3.053 1.225-3.959l.203-.324c.501-.814.928-1.7.928-3.502C3.022 4.25 6.897 0 12.664 0zm0 1.842C8.13 1.842 4.97 5.204 4.97 8.22c0 2.553-.75 3.733-1.41 4.774-.531.836-.95 1.497-.95 2.932.216 2.316 1.831 3.533 10.055 3.533 8.178 0 9.844-1.271 10.06-3.613-.004-1.355-.423-2.016-.954-2.852-.662-1.041-1.41-2.221-1.41-4.774 0-3.017-3.161-6.38-7.696-6.38z"
-                                                        clip-rule="evenodd"
+                                                        clipRule="evenodd"
                                                     />
                                                 </svg>
                                                 <span className="_counting">6</span>
@@ -748,10 +765,10 @@ function RouteComponent() {
                                                     <path
                                                         className="_dark_svg"
                                                         fill="#000"
-                                                        fill-opacity=".6"
-                                                        fill-rule="evenodd"
+                                                        fillOpacity=".6"
+                                                        fillRule="evenodd"
                                                         d="M12.002 0c3.208 0 6.223 1.239 8.487 3.489 4.681 4.648 4.681 12.211 0 16.86-2.294 2.28-5.384 3.486-8.514 3.486-1.706 0-3.423-.358-5.03-1.097-.474-.188-.917-.366-1.235-.366-.366.003-.859.171-1.335.334-.976.333-2.19.748-3.09-.142-.895-.89-.482-2.093-.149-3.061.164-.477.333-.97.333-1.342 0-.306-.149-.697-.376-1.259C-1 12.417-.032 7.011 3.516 3.49A11.96 11.96 0 0112.002 0zm.001 1.663a10.293 10.293 0 00-7.304 3.003A10.253 10.253 0 002.63 16.244c.261.642.514 1.267.514 1.917 0 .649-.225 1.302-.422 1.878-.163.475-.41 1.191-.252 1.349.156.16.881-.092 1.36-.255.576-.195 1.228-.42 1.874-.424.648 0 1.259.244 1.905.503 3.96 1.818 8.645.99 11.697-2.039 4.026-4 4.026-10.509 0-14.508a10.294 10.294 0 00-7.303-3.002zm4.407 9.607c.617 0 1.117.495 1.117 1.109 0 .613-.5 1.109-1.117 1.109a1.116 1.116 0 01-1.12-1.11c0-.613.494-1.108 1.11-1.108h.01zm-4.476 0c.616 0 1.117.495 1.117 1.109 0 .613-.5 1.109-1.117 1.109a1.116 1.116 0 01-1.121-1.11c0-.613.493-1.108 1.11-1.108h.01zm-4.477 0c.617 0 1.117.495 1.117 1.109 0 .613-.5 1.109-1.117 1.109a1.116 1.116 0 01-1.12-1.11c0-.613.494-1.108 1.11-1.108h.01z"
-                                                        clip-rule="evenodd"
+                                                        clipRule="evenodd"
                                                     />
                                                 </svg>
                                                 <span className="_counting">2</span>
@@ -769,8 +786,8 @@ function RouteComponent() {
                                                     >
                                                         <path
                                                             stroke="#666"
-                                                            stroke-linecap="round"
-                                                            stroke-width="1.5"
+                                                            strokeLinecap="round"
+                                                            strokeWidth="1.5"
                                                             d="M1 1h16M1 7h16M1 13h16"
                                                         />
                                                     </svg>
@@ -781,7 +798,7 @@ function RouteComponent() {
 										<a href="profile.html" className="_mobile_navigation_bottom_link">
 											<svg xmlns="http://www.w3.org/2000/svg" width="29" height="28" fill="none" viewBox="0 0 29 28">
 												<g opacity=".6">
-												  <path className="_mobile_svg1 _dark_svg" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M23.999 24.5v-2.333a4.667 4.667 0 00-4.667-4.667H9.999a4.667 4.667 0 00-4.667 4.667V24.5M14.667 12.833a4.667 4.667 0 100-9.333 4.667 4.667 0 000 9.333z"/>
+												  <path className="_mobile_svg1 _dark_svg" stroke="#000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M23.999 24.5v-2.333a4.667 4.667 0 00-4.667-4.667H9.999a4.667 4.667 0 00-4.667 4.667V24.5M14.667 12.833a4.667 4.667 0 100-9.333 4.667 4.667 0 000 9.333z"/>
 												</g>
 											</svg>											  
 										</a>
@@ -882,9 +899,9 @@ function RouteComponent() {
                                                             viewBox="0 0 24 24"
                                                             fill="none"
                                                             stroke="#666"
-                                                            stroke-width="2"
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
+                                                            strokeWidth="2"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
                                                             className="feather feather-users"
                                                         >
                                                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -939,9 +956,9 @@ function RouteComponent() {
                                                             viewBox="0 0 22 24"
                                                             fill="none"
                                                             stroke="#666"
-                                                            stroke-width="2"
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
+                                                            strokeWidth="2"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
                                                             className="feather feather-save"
                                                         >
                                                             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
@@ -1131,7 +1148,7 @@ function RouteComponent() {
                                                                         >
                                                                             <path
                                                                                 stroke="#fff"
-                                                                                stroke-linecap="round"
+                                                                                strokeLinecap="round"
                                                                                 d="M.5 4.884h9M4.884 9.5v-9"
                                                                             />
                                                                         </svg>
@@ -1231,8 +1248,8 @@ function RouteComponent() {
                                                                         >
                                                                             <path
                                                                                 stroke="#fff"
-                                                                                stroke-linecap="round"
-                                                                                stroke-linejoin="round"
+                                                                                strokeLinecap="round"
+                                                                                strokeLinejoin="round"
                                                                                 d="M6 2.5v7M2.5 6h7"
                                                                             />
                                                                         </svg>
@@ -1463,9 +1480,9 @@ function RouteComponent() {
                                                         >
                                                             <path
                                                                 fill="#fff"
-                                                                fill-rule="evenodd"
+                                                                fillRule="evenodd"
                                                                 d="M6.37 7.879l2.438 3.955a.335.335 0 00.34.162c.068-.01.23-.05.289-.247l3.049-10.297a.348.348 0 00-.09-.35.341.341 0 00-.34-.088L1.75 4.03a.34.34 0 00-.247.289.343.343 0 00.16.347L5.666 7.17 9.2 3.597a.5.5 0 01.712.703L6.37 7.88zM9.097 13c-.464 0-.89-.236-1.14-.641L5.372 8.165l-4.237-2.65a1.336 1.336 0 01-.622-1.331c.074-.536.441-.96.957-1.112L11.774.054a1.347 1.347 0 011.67 1.682l-3.05 10.296A1.332 1.332 0 019.098 13z"
-                                                                clip-rule="evenodd"
+                                                                clipRule="evenodd"
                                                             />
                                                         </svg>{' '}
                                                         <span>Post</span>
@@ -1564,9 +1581,9 @@ function RouteComponent() {
                                                             >
                                                                 <path
                                                                     fill="#fff"
-                                                                    fill-rule="evenodd"
+                                                                    fillRule="evenodd"
                                                                     d="M6.37 7.879l2.438 3.955a.335.335 0 00.34.162c.068-.01.23-.05.289-.247l3.049-10.297a.348.348 0 00-.09-.35.341.341 0 00-.34-.088L1.75 4.03a.34.34 0 00-.247.289.343.343 0 00.16.347L5.666 7.17 9.2 3.597a.5.5 0 01.712.703L6.37 7.88zM9.097 13c-.464 0-.89-.236-1.14-.641L5.372 8.165l-4.237-2.65a1.336 1.336 0 01-.622-1.331c.074-.536.441-.96.957-1.112L11.774.054a1.347 1.347 0 011.67 1.682l-3.05 10.296A1.332 1.332 0 019.098 13z"
-                                                                    clip-rule="evenodd"
+                                                                    clipRule="evenodd"
                                                                 />
                                                             </svg>{' '}
                                                             <span>Post</span>
@@ -1624,9 +1641,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M14.25 15.75L9 12l-5.25 3.75v-12a1.5 1.5 0 011.5-1.5h7.5a1.5 1.5 0 011.5 1.5v12z"
                                                                                 />
                                                                             </svg>
@@ -1646,9 +1663,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     fill="#377DFF"
-                                                                                    fill-rule="evenodd"
+                                                                                    fillRule="evenodd"
                                                                                     d="M7.547 19.55c.533.59 1.218.915 1.93.915.714 0 1.403-.324 1.938-.916a.777.777 0 011.09-.056c.318.284.344.77.058 1.084-.832.917-1.927 1.423-3.086 1.423h-.002c-1.155-.001-2.248-.506-3.077-1.424a.762.762 0 01.057-1.083.774.774 0 011.092.057zM9.527 0c4.58 0 7.657 3.543 7.657 6.85 0 1.702.436 2.424.899 3.19.457.754.976 1.612.976 3.233-.36 4.14-4.713 4.478-9.531 4.478-4.818 0-9.172-.337-9.528-4.413-.003-1.686.515-2.544.973-3.299l.161-.27c.398-.679.737-1.417.737-2.918C1.871 3.543 4.948 0 9.528 0zm0 1.535c-3.6 0-6.11 2.802-6.11 5.316 0 2.127-.595 3.11-1.12 3.978-.422.697-.755 1.247-.755 2.444.173 1.93 1.455 2.944 7.986 2.944 6.494 0 7.817-1.06 7.988-3.01-.003-1.13-.336-1.681-.757-2.378-.526-.868-1.12-1.851-1.12-3.978 0-2.514-2.51-5.316-6.111-5.316z"
-                                                                                    clip-rule="evenodd"
+                                                                                    clipRule="evenodd"
                                                                                 />
                                                                             </svg>
                                                                         </span>
@@ -1667,9 +1684,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M14.25 2.25H3.75a1.5 1.5 0 00-1.5 1.5v10.5a1.5 1.5 0 001.5 1.5h10.5a1.5 1.5 0 001.5-1.5V3.75a1.5 1.5 0 00-1.5-1.5zM6.75 6.75l4.5 4.5M11.25 6.75l-4.5 4.5"
                                                                                 />
                                                                             </svg>
@@ -1689,16 +1706,16 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M8.25 3H3a1.5 1.5 0 00-1.5 1.5V15A1.5 1.5 0 003 16.5h10.5A1.5 1.5 0 0015 15V9.75"
                                                                                 />
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M13.875 1.875a1.591 1.591 0 112.25 2.25L9 11.25 6 12l.75-3 7.125-7.125z"
                                                                                 />
                                                                             </svg>
@@ -1718,9 +1735,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M2.25 4.5h13.5M6 4.5V3a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0112 3v1.5m2.25 0V15a1.5 1.5 0 01-1.5 1.5h-7.5a1.5 1.5 0 01-1.5-1.5V4.5h10.5zM7.5 8.25v4.5M10.5 8.25v4.5"
                                                                                 />
                                                                             </svg>
@@ -1817,8 +1834,8 @@ function RouteComponent() {
                                                                 />
                                                                 <path
                                                                     stroke="#000"
-                                                                    stroke-linecap="round"
-                                                                    stroke-linejoin="round"
+                                                                    strokeLinecap="round"
+                                                                    strokeLinejoin="round"
                                                                     d="M6.938 9.313h7.125M10.5 14.063h3.563"
                                                                 />
                                                             </svg>
@@ -1840,7 +1857,7 @@ function RouteComponent() {
                                                             >
                                                                 <path
                                                                     stroke="#000"
-                                                                    stroke-linejoin="round"
+                                                                    strokeLinejoin="round"
                                                                     d="M23 10.5L12.917 1v5.429C3.267 6.429 1 13.258 1 20c2.785-3.52 5.248-5.429 11.917-5.429V20L23 10.5z"
                                                                 />
                                                             </svg>
@@ -1875,10 +1892,10 @@ function RouteComponent() {
                                                                 >
                                                                     <path
                                                                         fill="#000"
-                                                                        fill-opacity=".46"
-                                                                        fill-rule="evenodd"
+                                                                        fillOpacity=".46"
+                                                                        fillRule="evenodd"
                                                                         d="M13.167 6.534a.5.5 0 01.5.5c0 3.061-2.35 5.582-5.333 5.837V14.5a.5.5 0 01-1 0v-1.629C4.35 12.616 2 10.096 2 7.034a.5.5 0 011 0c0 2.679 2.168 4.859 4.833 4.859 2.666 0 4.834-2.18 4.834-4.86a.5.5 0 01.5-.5zM7.833.667a3.218 3.218 0 013.208 3.22v3.126c0 1.775-1.439 3.22-3.208 3.22a3.218 3.218 0 01-3.208-3.22V3.887c0-1.776 1.44-3.22 3.208-3.22zm0 1a2.217 2.217 0 00-2.208 2.22v3.126c0 1.223.991 2.22 2.208 2.22a2.217 2.217 0 002.208-2.22V3.887c0-1.224-.99-2.22-2.208-2.22z"
-                                                                        clip-rule="evenodd"
+                                                                        clipRule="evenodd"
                                                                     />
                                                                 </svg>
                                                             </button>
@@ -1892,10 +1909,10 @@ function RouteComponent() {
                                                                 >
                                                                     <path
                                                                         fill="#000"
-                                                                        fill-opacity=".46"
-                                                                        fill-rule="evenodd"
+                                                                        fillOpacity=".46"
+                                                                        fillRule="evenodd"
                                                                         d="M10.867 1.333c2.257 0 3.774 1.581 3.774 3.933v5.435c0 2.352-1.517 3.932-3.774 3.932H5.101c-2.254 0-3.767-1.58-3.767-3.932V5.266c0-2.352 1.513-3.933 3.767-3.933h5.766zm0 1H5.101c-1.681 0-2.767 1.152-2.767 2.933v5.435c0 1.782 1.086 2.932 2.767 2.932h5.766c1.685 0 2.774-1.15 2.774-2.932V5.266c0-1.781-1.089-2.933-2.774-2.933zm.426 5.733l.017.015.013.013.009.008.037.037c.12.12.453.46 1.443 1.477a.5.5 0 11-.716.697S10.73 8.91 10.633 8.816a.614.614 0 00-.433-.118.622.622 0 00-.421.225c-1.55 1.88-1.568 1.897-1.594 1.922a1.456 1.456 0 01-2.057-.021s-.62-.63-.63-.642c-.155-.143-.43-.134-.594.04l-1.02 1.076a.498.498 0 01-.707.018.499.499 0 01-.018-.706l1.018-1.075c.54-.573 1.45-.6 2.025-.06l.639.647c.178.18.467.184.646.008l1.519-1.843a1.618 1.618 0 011.098-.584c.433-.038.854.088 1.19.363zM5.706 4.42c.921 0 1.67.75 1.67 1.67 0 .92-.75 1.67-1.67 1.67-.92 0-1.67-.75-1.67-1.67 0-.921.75-1.67 1.67-1.67zm0 1a.67.67 0 10.001 1.34.67.67 0 00-.002-1.34z"
-                                                                        clip-rule="evenodd"
+                                                                        clipRule="evenodd"
                                                                     />
                                                                 </svg>
                                                             </button>
@@ -1942,9 +1959,9 @@ function RouteComponent() {
                                                                             viewBox="0 0 24 24"
                                                                             fill="none"
                                                                             stroke="currentColor"
-                                                                            stroke-width="2"
-                                                                            stroke-linecap="round"
-                                                                            stroke-linejoin="round"
+                                                                            strokeWidth="2"
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
                                                                             className="feather feather-thumbs-up"
                                                                         >
                                                                             <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
@@ -1958,9 +1975,9 @@ function RouteComponent() {
                                                                             viewBox="0 0 24 24"
                                                                             fill="none"
                                                                             stroke="currentColor"
-                                                                            stroke-width="2"
-                                                                            stroke-linecap="round"
-                                                                            stroke-linejoin="round"
+                                                                            strokeWidth="2"
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
                                                                             className="feather feather-heart"
                                                                         >
                                                                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -2017,10 +2034,10 @@ function RouteComponent() {
                                                                         >
                                                                             <path
                                                                                 fill="#000"
-                                                                                fill-opacity=".46"
-                                                                                fill-rule="evenodd"
+                                                                                fillOpacity=".46"
+                                                                                fillRule="evenodd"
                                                                                 d="M13.167 6.534a.5.5 0 01.5.5c0 3.061-2.35 5.582-5.333 5.837V14.5a.5.5 0 01-1 0v-1.629C4.35 12.616 2 10.096 2 7.034a.5.5 0 011 0c0 2.679 2.168 4.859 4.833 4.859 2.666 0 4.834-2.18 4.834-4.86a.5.5 0 01.5-.5zM7.833.667a3.218 3.218 0 013.208 3.22v3.126c0 1.775-1.439 3.22-3.208 3.22a3.218 3.218 0 01-3.208-3.22V3.887c0-1.776 1.44-3.22 3.208-3.22zm0 1a2.217 2.217 0 00-2.208 2.22v3.126c0 1.223.991 2.22 2.208 2.22a2.217 2.217 0 002.208-2.22V3.887c0-1.224-.99-2.22-2.208-2.22z"
-                                                                                clip-rule="evenodd"
+                                                                                clipRule="evenodd"
                                                                             ></path>
                                                                         </svg>
                                                                     </button>
@@ -2034,10 +2051,10 @@ function RouteComponent() {
                                                                         >
                                                                             <path
                                                                                 fill="#000"
-                                                                                fill-opacity=".46"
-                                                                                fill-rule="evenodd"
+                                                                                fillOpacity=".46"
+                                                                                fillRule="evenodd"
                                                                                 d="M10.867 1.333c2.257 0 3.774 1.581 3.774 3.933v5.435c0 2.352-1.517 3.932-3.774 3.932H5.101c-2.254 0-3.767-1.58-3.767-3.932V5.266c0-2.352 1.513-3.933 3.767-3.933h5.766zm0 1H5.101c-1.681 0-2.767 1.152-2.767 2.933v5.435c0 1.782 1.086 2.932 2.767 2.932h5.766c1.685 0 2.774-1.15 2.774-2.932V5.266c0-1.781-1.089-2.933-2.774-2.933zm.426 5.733l.017.015.013.013.009.008.037.037c.12.12.453.46 1.443 1.477a.5.5 0 11-.716.697S10.73 8.91 10.633 8.816a.614.614 0 00-.433-.118.622.622 0 00-.421.225c-1.55 1.88-1.568 1.897-1.594 1.922a1.456 1.456 0 01-2.057-.021s-.62-.63-.63-.642c-.155-.143-.43-.134-.594.04l-1.02 1.076a.498.498 0 01-.707.018.499.499 0 01-.018-.706l1.018-1.075c.54-.573 1.45-.6 2.025-.06l.639.647c.178.18.467.184.646.008l1.519-1.843a1.618 1.618 0 011.098-.584c.433-.038.854.088 1.19.363zM5.706 4.42c.921 0 1.67.75 1.67 1.67 0 .92-.75 1.67-1.67 1.67-.92 0-1.67-.75-1.67-1.67 0-.921.75-1.67 1.67-1.67zm0 1a.67.67 0 10.001 1.34.67.67 0 00-.002-1.34z"
-                                                                                clip-rule="evenodd"
+                                                                                clipRule="evenodd"
                                                                             ></path>
                                                                         </svg>
                                                                     </button>
@@ -2093,9 +2110,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M14.25 15.75L9 12l-5.25 3.75v-12a1.5 1.5 0 011.5-1.5h7.5a1.5 1.5 0 011.5 1.5v12z"
                                                                                 />
                                                                             </svg>
@@ -2115,9 +2132,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     fill="#377DFF"
-                                                                                    fill-rule="evenodd"
+                                                                                    fillRule="evenodd"
                                                                                     d="M7.547 19.55c.533.59 1.218.915 1.93.915.714 0 1.403-.324 1.938-.916a.777.777 0 011.09-.056c.318.284.344.77.058 1.084-.832.917-1.927 1.423-3.086 1.423h-.002c-1.155-.001-2.248-.506-3.077-1.424a.762.762 0 01.057-1.083.774.774 0 011.092.057zM9.527 0c4.58 0 7.657 3.543 7.657 6.85 0 1.702.436 2.424.899 3.19.457.754.976 1.612.976 3.233-.36 4.14-4.713 4.478-9.531 4.478-4.818 0-9.172-.337-9.528-4.413-.003-1.686.515-2.544.973-3.299l.161-.27c.398-.679.737-1.417.737-2.918C1.871 3.543 4.948 0 9.528 0zm0 1.535c-3.6 0-6.11 2.802-6.11 5.316 0 2.127-.595 3.11-1.12 3.978-.422.697-.755 1.247-.755 2.444.173 1.93 1.455 2.944 7.986 2.944 6.494 0 7.817-1.06 7.988-3.01-.003-1.13-.336-1.681-.757-2.378-.526-.868-1.12-1.851-1.12-3.978 0-2.514-2.51-5.316-6.111-5.316z"
-                                                                                    clip-rule="evenodd"
+                                                                                    clipRule="evenodd"
                                                                                 />
                                                                             </svg>
                                                                         </span>
@@ -2136,9 +2153,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M14.25 2.25H3.75a1.5 1.5 0 00-1.5 1.5v10.5a1.5 1.5 0 001.5 1.5h10.5a1.5 1.5 0 001.5-1.5V3.75a1.5 1.5 0 00-1.5-1.5zM6.75 6.75l4.5 4.5M11.25 6.75l-4.5 4.5"
                                                                                 />
                                                                             </svg>
@@ -2158,16 +2175,16 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M8.25 3H3a1.5 1.5 0 00-1.5 1.5V15A1.5 1.5 0 003 16.5h10.5A1.5 1.5 0 0015 15V9.75"
                                                                                 />
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M13.875 1.875a1.591 1.591 0 112.25 2.25L9 11.25 6 12l.75-3 7.125-7.125z"
                                                                                 />
                                                                             </svg>
@@ -2187,9 +2204,9 @@ function RouteComponent() {
                                                                             >
                                                                                 <path
                                                                                     stroke="#1890FF"
-                                                                                    stroke-linecap="round"
-                                                                                    stroke-linejoin="round"
-                                                                                    stroke-width="1.2"
+                                                                                    strokeLinecap="round"
+                                                                                    strokeLinejoin="round"
+                                                                                    strokeWidth="1.2"
                                                                                     d="M2.25 4.5h13.5M6 4.5V3a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0112 3v1.5m2.25 0V15a1.5 1.5 0 01-1.5 1.5h-7.5a1.5 1.5 0 01-1.5-1.5V4.5h10.5zM7.5 8.25v4.5M10.5 8.25v4.5"
                                                                                 />
                                                                             </svg>
@@ -2284,8 +2301,8 @@ function RouteComponent() {
                                                                 ></path>
                                                                 <path
                                                                     stroke="#000"
-                                                                    stroke-linecap="round"
-                                                                    stroke-linejoin="round"
+                                                                    strokeLinecap="round"
+                                                                    strokeLinejoin="round"
                                                                     d="M6.938 9.313h7.125M10.5 14.063h3.563"
                                                                 ></path>
                                                             </svg>
@@ -2307,7 +2324,7 @@ function RouteComponent() {
                                                             >
                                                                 <path
                                                                     stroke="#000"
-                                                                    stroke-linejoin="round"
+                                                                    strokeLinejoin="round"
                                                                     d="M23 10.5L12.917 1v5.429C3.267 6.429 1 13.258 1 20c2.785-3.52 5.248-5.429 11.917-5.429V20L23 10.5z"
                                                                 ></path>
                                                             </svg>
@@ -2342,10 +2359,10 @@ function RouteComponent() {
                                                                 >
                                                                     <path
                                                                         fill="#000"
-                                                                        fill-opacity=".46"
-                                                                        fill-rule="evenodd"
+                                                                        fillOpacity=".46"
+                                                                        fillRule="evenodd"
                                                                         d="M13.167 6.534a.5.5 0 01.5.5c0 3.061-2.35 5.582-5.333 5.837V14.5a.5.5 0 01-1 0v-1.629C4.35 12.616 2 10.096 2 7.034a.5.5 0 011 0c0 2.679 2.168 4.859 4.833 4.859 2.666 0 4.834-2.18 4.834-4.86a.5.5 0 01.5-.5zM7.833.667a3.218 3.218 0 013.208 3.22v3.126c0 1.775-1.439 3.22-3.208 3.22a3.218 3.218 0 01-3.208-3.22V3.887c0-1.776 1.44-3.22 3.208-3.22zm0 1a2.217 2.217 0 00-2.208 2.22v3.126c0 1.223.991 2.22 2.208 2.22a2.217 2.217 0 002.208-2.22V3.887c0-1.224-.99-2.22-2.208-2.22z"
-                                                                        clip-rule="evenodd"
+                                                                        clipRule="evenodd"
                                                                     />
                                                                 </svg>
                                                             </button>
@@ -2359,10 +2376,10 @@ function RouteComponent() {
                                                                 >
                                                                     <path
                                                                         fill="#000"
-                                                                        fill-opacity=".46"
-                                                                        fill-rule="evenodd"
+                                                                        fillOpacity=".46"
+                                                                        fillRule="evenodd"
                                                                         d="M10.867 1.333c2.257 0 3.774 1.581 3.774 3.933v5.435c0 2.352-1.517 3.932-3.774 3.932H5.101c-2.254 0-3.767-1.58-3.767-3.932V5.266c0-2.352 1.513-3.933 3.767-3.933h5.766zm0 1H5.101c-1.681 0-2.767 1.152-2.767 2.933v5.435c0 1.782 1.086 2.932 2.767 2.932h5.766c1.685 0 2.774-1.15 2.774-2.932V5.266c0-1.781-1.089-2.933-2.774-2.933zm.426 5.733l.017.015.013.013.009.008.037.037c.12.12.453.46 1.443 1.477a.5.5 0 11-.716.697S10.73 8.91 10.633 8.816a.614.614 0 00-.433-.118.622.622 0 00-.421.225c-1.55 1.88-1.568 1.897-1.594 1.922a1.456 1.456 0 01-2.057-.021s-.62-.63-.63-.642c-.155-.143-.43-.134-.594.04l-1.02 1.076a.498.498 0 01-.707.018.499.499 0 01-.018-.706l1.018-1.075c.54-.573 1.45-.6 2.025-.06l.639.647c.178.18.467.184.646.008l1.519-1.843a1.618 1.618 0 011.098-.584c.433-.038.854.088 1.19.363zM5.706 4.42c.921 0 1.67.75 1.67 1.67 0 .92-.75 1.67-1.67 1.67-.92 0-1.67-.75-1.67-1.67 0-.921.75-1.67 1.67-1.67zm0 1a.67.67 0 10.001 1.34.67.67 0 00-.002-1.34z"
-                                                                        clip-rule="evenodd"
+                                                                        clipRule="evenodd"
                                                                     />
                                                                 </svg>
                                                             </button>
@@ -2409,9 +2426,9 @@ function RouteComponent() {
                                                                             viewBox="0 0 24 24"
                                                                             fill="none"
                                                                             stroke="currentColor"
-                                                                            stroke-width="2"
-                                                                            stroke-linecap="round"
-                                                                            stroke-linejoin="round"
+                                                                            strokeWidth="2"
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
                                                                             className="feather feather-thumbs-up"
                                                                         >
                                                                             <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
@@ -2425,9 +2442,9 @@ function RouteComponent() {
                                                                             viewBox="0 0 24 24"
                                                                             fill="none"
                                                                             stroke="currentColor"
-                                                                            stroke-width="2"
-                                                                            stroke-linecap="round"
-                                                                            stroke-linejoin="round"
+                                                                            strokeWidth="2"
+                                                                            strokeLinecap="round"
+                                                                            strokeLinejoin="round"
                                                                             className="feather feather-heart"
                                                                         >
                                                                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -2484,10 +2501,10 @@ function RouteComponent() {
                                                                         >
                                                                             <path
                                                                                 fill="#000"
-                                                                                fill-opacity=".46"
-                                                                                fill-rule="evenodd"
+                                                                                fillOpacity=".46"
+                                                                                fillRule="evenodd"
                                                                                 d="M13.167 6.534a.5.5 0 01.5.5c0 3.061-2.35 5.582-5.333 5.837V14.5a.5.5 0 01-1 0v-1.629C4.35 12.616 2 10.096 2 7.034a.5.5 0 011 0c0 2.679 2.168 4.859 4.833 4.859 2.666 0 4.834-2.18 4.834-4.86a.5.5 0 01.5-.5zM7.833.667a3.218 3.218 0 013.208 3.22v3.126c0 1.775-1.439 3.22-3.208 3.22a3.218 3.218 0 01-3.208-3.22V3.887c0-1.776 1.44-3.22 3.208-3.22zm0 1a2.217 2.217 0 00-2.208 2.22v3.126c0 1.223.991 2.22 2.208 2.22a2.217 2.217 0 002.208-2.22V3.887c0-1.224-.99-2.22-2.208-2.22z"
-                                                                                clip-rule="evenodd"
+                                                                                clipRule="evenodd"
                                                                             ></path>
                                                                         </svg>
                                                                     </button>
@@ -2501,10 +2518,10 @@ function RouteComponent() {
                                                                         >
                                                                             <path
                                                                                 fill="#000"
-                                                                                fill-opacity=".46"
-                                                                                fill-rule="evenodd"
+                                                                                fillOpacity=".46"
+                                                                                fillRule="evenodd"
                                                                                 d="M10.867 1.333c2.257 0 3.774 1.581 3.774 3.933v5.435c0 2.352-1.517 3.932-3.774 3.932H5.101c-2.254 0-3.767-1.58-3.767-3.932V5.266c0-2.352 1.513-3.933 3.767-3.933h5.766zm0 1H5.101c-1.681 0-2.767 1.152-2.767 2.933v5.435c0 1.782 1.086 2.932 2.767 2.932h5.766c1.685 0 2.774-1.15 2.774-2.932V5.266c0-1.781-1.089-2.933-2.774-2.933zm.426 5.733l.017.015.013.013.009.008.037.037c.12.12.453.46 1.443 1.477a.5.5 0 11-.716.697S10.73 8.91 10.633 8.816a.614.614 0 00-.433-.118.622.622 0 00-.421.225c-1.55 1.88-1.568 1.897-1.594 1.922a1.456 1.456 0 01-2.057-.021s-.62-.63-.63-.642c-.155-.143-.43-.134-.594.04l-1.02 1.076a.498.498 0 01-.707.018.499.499 0 01-.018-.706l1.018-1.075c.54-.573 1.45-.6 2.025-.06l.639.647c.178.18.467.184.646.008l1.519-1.843a1.618 1.618 0 011.098-.584c.433-.038.854.088 1.19.363zM5.706 4.42c.921 0 1.67.75 1.67 1.67 0 .92-.75 1.67-1.67 1.67-.92 0-1.67-.75-1.67-1.67 0-.921.75-1.67 1.67-1.67zm0 1a.67.67 0 10.001 1.34.67.67 0 00-.002-1.34z"
-                                                                                clip-rule="evenodd"
+                                                                                clipRule="evenodd"
                                                                             ></path>
                                                                         </svg>
                                                                     </button>
@@ -2583,7 +2600,7 @@ function RouteComponent() {
                                                         viewBox="0 0 17 17"
                                                     >
                                                         <circle cx="7" cy="7" r="6" stroke="#666"></circle>
-                                                        <path stroke="#666" stroke-linecap="round" d="M16 16l-3-3"></path>
+                                                        <path stroke="#666" strokeLinecap="round" d="M16 16l-3-3"></path>
                                                     </svg>
                                                     <input
                                                         className="form-control me-2 _feed_right_inner_area_card_form_inpt"
@@ -2642,7 +2659,7 @@ function RouteComponent() {
                                                                 y="1"
                                                                 fill="#0ACF83"
                                                                 stroke="#fff"
-                                                                stroke-width="2"
+                                                                strokeWidth="2"
                                                                 rx="6"
                                                             />
                                                         </svg>
@@ -2677,7 +2694,7 @@ function RouteComponent() {
                                                                 y="1"
                                                                 fill="#0ACF83"
                                                                 stroke="#fff"
-                                                                stroke-width="2"
+                                                                strokeWidth="2"
                                                                 rx="6"
                                                             />
                                                         </svg>
@@ -2731,7 +2748,7 @@ function RouteComponent() {
                                                                 y="1"
                                                                 fill="#0ACF83"
                                                                 stroke="#fff"
-                                                                stroke-width="2"
+                                                                strokeWidth="2"
                                                                 rx="6"
                                                             />
                                                         </svg>
@@ -2766,7 +2783,7 @@ function RouteComponent() {
                                                                 y="1"
                                                                 fill="#0ACF83"
                                                                 stroke="#fff"
-                                                                stroke-width="2"
+                                                                strokeWidth="2"
                                                                 rx="6"
                                                             />
                                                         </svg>
@@ -2801,7 +2818,7 @@ function RouteComponent() {
                                                                 y="1"
                                                                 fill="#0ACF83"
                                                                 stroke="#fff"
-                                                                stroke-width="2"
+                                                                strokeWidth="2"
                                                                 rx="6"
                                                             />
                                                         </svg>

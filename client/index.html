@@ -27,20 +27,17 @@
         <script src="assets/js/custom.js"></script>
         <!--Notification Dropdown Logic-->
         <script>
-            var notifyDropdown = document.querySelector('#_notify_drop')
-            var notifyDropShowBtn = document.querySelector('#_notify_btn')
-            var isDropShow1 = false
-            console.log(isDropShow1)
-
-            notifyDropShowBtn.addEventListener('click', function () {
+            let isDropShow1 = false
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('#_notify_btn')
+                if (!btn) return
+                const notifyDropdown = document.querySelector('#_notify_drop')
+                if (!notifyDropdown) return
                 isDropShow1 = !isDropShow1
-                console.log(isDropShow1)
                 if (isDropShow1) {
                     notifyDropdown.classList.add('show')
-                    console.log('shown')
                 } else {
                     notifyDropdown.classList.remove('show')
-                    console.log('hidden')
                 }
             })
         </script>

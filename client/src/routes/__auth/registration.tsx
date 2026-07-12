@@ -1,7 +1,7 @@
 import { useAppForm } from '@/components/form/form-context'
 import type { SignupPayload } from '@/lib/api'
-import { authApi, SessionKey } from '@/lib/api'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { authApi } from '@/lib/api'
+import { useMutation } from '@tanstack/react-query'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { toast } from 'react-toastify'
 import { z } from 'zod'
@@ -26,13 +26,12 @@ const registrationSchema = z
 
 function RouteComponent() {
     const navigate = useNavigate()
-    const queryClient = useQueryClient()
 
     const signUp = useMutation({
         mutationFn: (payload: SignupPayload) => authApi.signUp(payload),
-        onSuccess: (result) => {
-            queryClient.setQueryData(SessionKey, result.data.data)
-            navigate({ to: '/' })
+        onSuccess: () => {
+            toast.success('Account create successfully. Please login.')
+            navigate({ to: '/login' })
         },
         onError: (error) => toast.error(error.message),
     })

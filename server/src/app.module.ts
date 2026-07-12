@@ -1,11 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { AppController } from 'src/app.controller';
 import { AppService } from 'src/app.service';
 import { CommonModule } from 'src/common/common.module';
 import configuration from 'src/config/configuration';
+import { AuthModule } from 'src/modules/auth/auth.module';
+import { SessionGuard } from 'src/modules/auth/guards/session.guard';
 
 @Module({
     imports: [
@@ -19,8 +22,16 @@ import configuration from 'src/config/configuration';
             load: [configuration],
         }),
         CommonModule,
+        AuthModule,
     ],
     controllers: [AppController],
-    providers: [AppService],
+    providers: [
+        AppService,
+        {
+            provide: APP_GUARD,
+            useExisting: SessionGuard,
+        },
+    ],
 })
 export class AppModule {}
+
