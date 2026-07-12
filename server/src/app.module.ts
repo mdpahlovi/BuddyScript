@@ -9,6 +9,7 @@ import { CommonModule } from 'src/common/common.module';
 import configuration from 'src/config/configuration';
 import { AuthModule } from 'src/modules/auth/auth.module';
 import { SessionGuard } from 'src/modules/auth/guards/session.guard';
+import { PostModule } from 'src/modules/post/post.module';
 
 @Module({
     imports: [
@@ -23,6 +24,7 @@ import { SessionGuard } from 'src/modules/auth/guards/session.guard';
         }),
         CommonModule,
         AuthModule,
+        PostModule,
     ],
     controllers: [AppController],
     providers: [
@@ -34,4 +36,3 @@ import { SessionGuard } from 'src/modules/auth/guards/session.guard';
     ],
 })
 export class AppModule {}
-

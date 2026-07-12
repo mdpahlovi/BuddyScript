@@ -22,6 +22,12 @@ export interface AppConfig {
         /** Sessions are refreshed when remaining life drops below this threshold (seconds). */
         refreshThreshold: number;
     };
+
+    cloudinary: {
+        cloudName: string;
+        apiKey: string;
+        apiSecret: string;
+    };
 }
 
 export default (): AppConfig => ({
@@ -43,5 +49,11 @@ export default (): AppConfig => ({
         sessionLongTtl: parseInt(process.env.SESSION_LONG_TTL ?? '2592000', 10),
         slidingWindow: parseInt(process.env.SESSION_SLIDING_WINDOW ?? '86400', 10),
         refreshThreshold: parseInt(process.env.SESSION_REFRESH_THRESHOLD ?? '43200', 10),
+    },
+
+    cloudinary: {
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME!,
+        apiKey: process.env.CLOUDINARY_API_KEY!,
+        apiSecret: process.env.CLOUDINARY_API_SECRET!,
     },
 });

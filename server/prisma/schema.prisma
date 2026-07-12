@@ -14,15 +14,20 @@ datasource db {
 }
 
 model User {
-    id        String    @id
+    id        String   @id @default(uuid()) @db.Uuid
     firstName String
     lastName  String
-    email     String    @unique
+    email     String   @unique
     password  String
     image     String?
-    createdAt DateTime  @default(now())
-    updatedAt DateTime  @updatedAt
-    sessions  Session[]
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    sessions     Session[]
+    posts        Post[]
+    comments     Comment[]
+    postLikes    PostLike[]
+    commentLikes CommentLike[]
 
     @@map("user")
 }
@@ -35,10 +40,88 @@ model Session {
     updatedAt DateTime @updatedAt
     ipAddress String?
     userAgent String?
-    userId    String
+    userId    String   @db.Uuid
     user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
     @@unique([token])
     @@index([userId])
     @@map("session")
+}
+
+enum Visibility {
+    PUBLIC
+    PRIVATE
+}
+
+enum ReactionType {
+    LIKE
+    LOVE
+    HAHA
+    WOW
+    SAD
+    ANGRY
+}
+
+model Post {
+    id           String     @id @default(uuid()) @db.Uuid
+    userId       String     @db.Uuid
+    content      String?
+    image        String?
+    visibility   Visibility @default(PUBLIC)
+    likeCount    Int        @default(0)
+    commentCount Int        @default(0)
+    createdAt    DateTime   @default(now())
+    updatedAt    DateTime   @updatedAt
+
+    user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+    comments Comment[]
+    likes    PostLike[]
+
+    @@map("post")
+}
+
+model Comment {
+    id        String   @id @default(uuid()) @db.Uuid
+    postId    String   @db.Uuid
+    userId    String   @db.Uuid
+    parentId  String?  @db.Uuid
+    content   String?
+    image     String?
+    likeCount Int      @default(0)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    post    Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+    user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+    parent  Comment?      @relation("CommentToComment", fields: [parentId], references: [id], onDelete: Cascade)
+    replies Comment[]     @relation("CommentToComment")
+    likes   CommentLike[]
+
+    @@map("comment")
+}
+
+model PostLike {
+    userId    String       @db.Uuid
+    postId    String       @db.Uuid
+    type      ReactionType @default(LIKE)
+    createdAt DateTime     @default(now())
+
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+    @@id([userId, postId])
+    @@map("post_like")
+}
+
+model CommentLike {
+    userId    String       @db.Uuid
+    commentId String       @db.Uuid
+    type      ReactionType @default(LIKE)
+    createdAt DateTime     @default(now())
+
+    user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+    @@id([userId, commentId])
+    @@map("comment_like")
 }
