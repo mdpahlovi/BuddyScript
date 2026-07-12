@@ -9,6 +9,7 @@ import { CommonModule } from 'src/common/common.module';
 import configuration from 'src/config/configuration';
 import { AuthModule } from 'src/modules/auth/auth.module';
 import { SessionGuard } from 'src/modules/auth/guards/session.guard';
+import { CommentModule } from 'src/modules/comment/comment.module';
 import { PostLikeModule } from 'src/modules/post-like/post-like.module';
 import { PostModule } from 'src/modules/post/post.module';
 
@@ -27,6 +28,7 @@ import { PostModule } from 'src/modules/post/post.module';
         AuthModule,
         PostModule,
         PostLikeModule,
+        CommentModule,
     ],
     controllers: [AppController],
     providers: [
