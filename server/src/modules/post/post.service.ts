@@ -8,6 +8,31 @@ import { CreatePostDto } from './dto/create-post.dto';
 import { ListPostDto } from './dto/list-post.dto';
 import { UpdatePostDto } from './dto/update-post.dto';
 
+const POST_INCLUDES: Prisma.PostInclude = {
+    user: {
+        select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            image: true,
+        },
+    },
+    likes: {
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    firstName: true,
+                    lastName: true,
+                    image: true,
+                },
+            },
+        },
+        orderBy: { createdAt: 'desc' },
+        take: 6,
+    },
+};
+
 @Injectable()
 export class PostService {
     constructor(
@@ -30,6 +55,7 @@ export class PostService {
                 visibility: dto.visibility,
                 image: imageUrl,
             },
+            include: POST_INCLUDES,
         });
 
         return { data: created };
@@ -61,6 +87,7 @@ export class PostService {
                 visibility: dto.visibility,
                 image: imageUrl,
             },
+            include: POST_INCLUDES,
         });
 
         return { data: updated };
@@ -77,16 +104,7 @@ export class PostService {
         const [posts, total] = await Promise.all([
             this.prisma.post.findMany({
                 where,
-                include: {
-                    user: {
-                        select: {
-                            id: true,
-                            firstName: true,
-                            lastName: true,
-                            image: true,
-                        },
-                    },
-                },
+                include: POST_INCLUDES,
                 orderBy: { createdAt: 'desc' },
                 skip,
                 take: limit,
