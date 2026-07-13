@@ -1984,7 +1984,9 @@
     flex-wrap: wrap;
 }
 ._comment_img {
-    max-width: 26px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
 }
 ._feed_inner_comment_box_content {
     display: -webkit-box;
@@ -3283,6 +3285,10 @@
     color: var(--bg2);
     opacity: 0.5;
 }
+._dark_wrapper ._comment_reply_list span {
+    color: var(--bg2);
+    opacity: 0.5;
+}
 ._dark_wrapper ._comment_reply_list li span {
     color: var(--color5);
 }
@@ -3294,7 +3300,8 @@
     opacity: 0.7;
 }
 ._dark_wrapper ._comment_reply_list li ._time_link {
-    color: var(--color7);
+    color: var(--bg2);
+    opacity: 0.5;
 }
 ._dark_wrapper ._top_inner_dropdown {
     background: var(--bg6);
@@ -5898,7 +5905,7 @@ button._nav_dropdown_link {
 
 /*---- Comment Reply css -----*/
 ._timline_comment_main {
-    padding: 24px 24px 10px;
+    padding: 24px 24px 0;
 }
 ._comment_main {
     display: flex;
@@ -5994,9 +6001,10 @@ button._nav_dropdown_link {
 ._comment_reply_list {
     display: flex;
     align-items: center;
+    gap: 2px;
 }
-._comment_reply_list li {
-    margin: 0 2px;
+._comment_reply_list span {
+    color: var(--color7);
 }
 ._comment_reply_list li span {
     color: var(--color6);
@@ -6011,6 +6019,16 @@ button._nav_dropdown_link {
 }
 ._comment_reply_list li ._time_link {
     color: var(--color7);
+    white-space: nowrap;
+}
+._comment_reply_list li ._time_link:hover {
+    text-decoration: none;
+}
+button._comment_like_link {
+    background: none;
+    border: none;
+    width: 100%;
+    cursor: pointer;
 }
 ._previous_comment {
     margin: 0 0 20px;

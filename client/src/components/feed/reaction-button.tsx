@@ -1,7 +1,7 @@
 import { reaction } from '@/constant'
 import type { LikeType } from '@/lib/api'
-import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { useRef, useState } from 'react'
 
 interface ReactionButtonProps {
     value?: LikeType

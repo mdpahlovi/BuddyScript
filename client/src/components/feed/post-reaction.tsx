@@ -5,7 +5,13 @@ import { capitalize, resolveUserImage } from '@/lib/utils'
 import { useRouteContext } from '@tanstack/react-router'
 import { ReactionButton } from './reaction-button'
 
-export function PostReaction({ post }: { post: Post }) {
+type PostReactionProps = {
+    post: Post
+    isCommentsOpen: boolean
+    setIsCommentsOpen: React.Dispatch<React.SetStateAction<boolean>>
+}
+
+export function PostReaction({ post, isCommentsOpen, setIsCommentsOpen }: PostReactionProps) {
     const { user } = useRouteContext({ from: '/__main/' })
     const { react, unreact, isPending } = usePostLike(post, user)
 
@@ -71,7 +77,11 @@ export function PostReaction({ post }: { post: Post }) {
                         <span>{capitalize(userLikeType || 'Like')}</span>
                     </span>
                 </ReactionButton>
-                <button className="_feed_inner_timeline_reaction_comment _feed_reaction">
+                <button
+                    type="button"
+                    className={`_feed_inner_timeline_reaction_comment _feed_reaction${isCommentsOpen ? ' _feed_reaction_active' : ''}`}
+                    onClick={() => setIsCommentsOpen((open) => !open)}
+                >
                     <span className="_feed_inner_timeline_reaction_link">
                         <svg
                             className="_reaction_svg"

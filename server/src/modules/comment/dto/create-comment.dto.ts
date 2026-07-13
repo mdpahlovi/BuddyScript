@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateCommentDto {
     @IsString()
@@ -6,6 +6,6 @@ export class CreateCommentDto {
     content!: string;
 
     @IsOptional()
-    @IsUUID()
+    @IsString()
     parentId?: string | null;
 }
