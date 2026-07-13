@@ -1,6 +1,6 @@
 import type { AxiosResponse } from '@/lib/axios'
 import axios from '@/lib/axios'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import type { Session } from './auth'
 import type { Post, PostsData } from './post'
@@ -30,6 +30,8 @@ export const likeApi = {
     react: (postId: string, type: LikeType) => axios.post<AxiosResponse<LikeResult>>(`/post/${postId}/like`, { type }),
 
     unreact: (postId: string) => axios.delete<AxiosResponse<LikeResult>>(`/post/${postId}/like`),
+
+    listLikers: (postId: string) => axios.get<AxiosResponse<Like[]>>(`/post/${postId}/likes`),
 }
 
 type SessionUser = Session['user']
@@ -131,4 +133,12 @@ export function usePostLike(post: Post, user: SessionUser) {
         unreact,
         isPending: react.isPending || unreact.isPending,
     }
+}
+
+export function usePostLikers(postId: string, enabled: boolean = true) {
+    return useQuery({
+        queryKey: ['posts', postId, 'likers'],
+        queryFn: () => likeApi.listLikers(postId),
+        enabled,
+    })
 }

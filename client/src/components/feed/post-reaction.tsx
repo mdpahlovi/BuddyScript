@@ -3,6 +3,8 @@ import type { Post } from '@/lib/api'
 import { usePostLike } from '@/lib/api'
 import { capitalize, resolveUserImage } from '@/lib/utils'
 import { useRouteContext } from '@tanstack/react-router'
+import { useState } from 'react'
+import { PostLikersDialog } from './post-likers-dialog'
 import { ReactionButton } from './reaction-button'
 
 type PostReactionProps = {
@@ -14,6 +16,7 @@ type PostReactionProps = {
 export function PostReaction({ post, isCommentsOpen, setIsCommentsOpen }: PostReactionProps) {
     const { user } = useRouteContext({ from: '/__main/' })
     const { react, unreact, isPending } = usePostLike(post, user)
+    const [isLikersOpen, setIsLikersOpen] = useState(false)
 
     const userLikeType = post.userLikeType ?? null
     const recentLikers = (post.likes ?? []).slice(0, 3)
@@ -33,7 +36,7 @@ export function PostReaction({ post, isCommentsOpen, setIsCommentsOpen }: PostRe
         <>
             {post.likeCount || post.commentCount ? (
                 <div className="_feed_inner_timeline_total_reacts _padd_l24 _padd_r24 _mar_b24">
-                    <div className="_feed_inner_timeline_total_reacts_image _padd_l16">
+                    <div className="_feed_inner_timeline_total_reacts_image _padd_l16" onClick={() => setIsLikersOpen(true)}>
                         {recentLikers.map((liker) => (
                             <img key={liker.user.id} src={resolveUserImage(liker.user)} alt="Image" className="_react_img" />
                         ))}
@@ -53,6 +56,8 @@ export function PostReaction({ post, isCommentsOpen, setIsCommentsOpen }: PostRe
                     </div>
                 </div>
             ) : null}
+
+            <PostLikersDialog postId={post.id} open={isLikersOpen} onClose={() => setIsLikersOpen(false)} />
 
             <div className="_feed_inner_timeline_reaction">
                 <ReactionButton

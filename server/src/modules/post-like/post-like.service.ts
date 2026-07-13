@@ -2,6 +2,15 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/common/services/prisma.service';
 import { ReactPostDto } from './dto/react-post.dto';
 
+const LIKE_USER_INCLUDE = {
+    select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        image: true,
+    },
+} as const;
+
 @Injectable()
 export class PostLikeService {
     constructor(private prisma: PrismaService) {}
@@ -59,9 +68,36 @@ export class PostLikeService {
         return { data: result };
     }
 
+    async listLikers(userId: string, postId: string) {
+        await this.ensurePostAccessible(userId, postId);
+
+        const likes = await this.prisma.postLike.findMany({
+            where: { postId },
+            include: { user: LIKE_USER_INCLUDE },
+            orderBy: { createdAt: 'desc' },
+        });
+
+        return { data: likes };
+    }
+
     private async ensurePostExists(postId: string) {
         const post = await this.prisma.post.findUnique({
             where: { id: postId },
+            select: { id: true },
+        });
+        if (!post) {
+            throw new NotFoundException('Post not found');
+        }
+    }
+
+    private async ensurePostAccessible(userId: string, postId: string) {
+        const post = await this.prisma.post.findFirst({
+            where: {
+                OR: [
+                    { id: postId, userId },
+                    { id: postId, visibility: 'PUBLIC' },
+                ],
+            },
             select: { id: true },
         });
         if (!post) {

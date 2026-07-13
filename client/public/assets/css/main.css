@@ -5538,10 +5538,10 @@
     opacity: 0;
     visibility: hidden;
 }
-.show {
+._nav_profile_dropdown.show {
     /* display: block !important; */
-    opacity: 1 !important;
-    visibility: visible !important;
+    opacity: 1;
+    visibility: visible;
     -webkit-transform: translateY(40px);
     -ms-transform: translateY(40px);
     transform: translateY(40px);
@@ -5575,7 +5575,7 @@
     line-height: 1.2;
     color: #377dff;
 }
-._nav_dropdown_list_item {
+._nav_dropdown_list_item:not(:last-child) {
     margin: 0 0 16px 0;
 }
 ._nav_dropdown_link {
@@ -5656,11 +5656,12 @@ button._nav_dropdown_link {
     visibility: hidden;
     transition: 0.2s all ease;
 }
-._feed_timeline_dropdown_item {
-    margin: 0 0 16px 0;
+._feed_timeline_dropdown.show {
+    opacity: 1;
+    visibility: visible;
 }
-._feed_timeline_dropdown_item:last-child {
-    margin: 0;
+._feed_timeline_dropdown_item:not(:last-child) {
+    margin: 0 0 16px 0;
 }
 ._feed_timeline_dropdown_link {
     font-weight: 500;
@@ -6073,12 +6074,6 @@ button._comment_like_link {
 }
 
 ._reaction_popup_box {
-    position: absolute;
-    bottom: 120%;
-    left: 50%;
-    -webkit-transform: translateX(-50%);
-    -ms-transform: translateX(-50%);
-    transform: translateX(-50%);
     background: white;
     border-radius: 50px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -6119,11 +6114,11 @@ button._comment_like_link {
 @keyframes scaleIn {
     from {
         opacity: 0;
-        transform: translateX(-50%) translateY(10px) scale(0.8);
+        transform: translate(-50%, calc(-100% + 10px)) scale(0.8);
     }
     to {
         opacity: 1;
-        transform: translateX(-50%) translateY(0) scale(1);
+        transform: translate(-50%, -100%) scale(1);
     }
 }
 
@@ -6133,3 +6128,28 @@ button._comment_like_link {
 }
 
 /*--- Reaction popup css end ----*/
+
+/*--- Post likers dialog css start ----*/
+._react_dialog_avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    flex: 0 0 auto;
+}
+._react_dialog_reaction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 22px;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+._react_dialog_reaction svg {
+    width: 1em;
+    height: 1em;
+}
+/*--- Post likers dialog css end ----*/
