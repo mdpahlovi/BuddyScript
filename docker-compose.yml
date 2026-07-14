@@ -1,0 +1,102 @@
+name: buddyscript
+
+services:
+    postgres:
+        image: postgres:16-alpine
+        container_name: buddyscript-postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_DB: buddy-script
+        volumes:
+            - postgres-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres -d buddy-script"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 5s
+        networks:
+            - buddyscript-net
+
+    redis:
+        image: redis:7-alpine
+        container_name: buddyscript-redis
+        restart: unless-stopped
+        command: ["redis-server", "--appendonly", "yes"]
+        volumes:
+            - redis-data:/data
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 3s
+        networks:
+            - buddyscript-net
+
+    server:
+        build:
+            context: ./server
+            dockerfile: Dockerfile
+        image: buddyscript-server:latest
+        container_name: buddyscript-server
+        restart: unless-stopped
+        environment:
+            NODE_ENV: production
+            PORT: 4000
+            API_PREFIX: api
+            ORIGINS: ${ORIGINS:-*}
+
+            DATABASE_URL: postgresql://postgres:postgres@postgres:5432/buddy-script
+            REDIS_URL: redis://redis:6379
+
+            AUTH_SECRET: ${AUTH_SECRET}
+            AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-app_session}
+            AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+            AUTH_COOKIE_SAMESITE: ${AUTH_COOKIE_SAMESITE:-lax}
+            SESSION_SHORT_TTL: ${SESSION_SHORT_TTL:-86400}
+            SESSION_LONG_TTL: ${SESSION_LONG_TTL:-2592000}
+            SESSION_SLIDING_WINDOW: ${SESSION_SLIDING_WINDOW:-86400}
+            SESSION_REFRESH_THRESHOLD: ${SESSION_REFRESH_THRESHOLD:-43200}
+
+            CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
+            CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
+            CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
+        depends_on:
+            postgres:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        ports:
+            - 3010:4000
+        networks:
+            - buddyscript-net
+
+    client:
+        build:
+            context: ./client
+            dockerfile: Dockerfile
+            args:
+                VITE_APP_SERVER: ${VITE_APP_SERVER}
+        image: buddyscript-client:latest
+        container_name: buddyscript-client
+        restart: unless-stopped
+        depends_on:
+            - server
+        ports:
+            - 3020:80
+        networks:
+            - buddyscript-net
+
+volumes:
+    postgres-data:
+        name: buddyscript-postgres-data
+    redis-data:
+        name: buddyscript-redis-data
+
+networks:
+    buddyscript-net:
+        name: buddyscript-net
+        driver: bridge

@@ -1,0 +1,11 @@
+node_modules
+dist
+.tanstack
+.vscode
+.git
+.gitignore
+.cta.json
+.env
+Dockerfile
+.dockerignore
+
