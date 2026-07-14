@@ -7,7 +7,20 @@ A full-stack social feed application built **React + NestJS** application with a
 ## Live Demo & Video
 
 - **GitHub Repository:** <https://github.com/mdpahlovi/BuddyScript.git>
-- **Live URL:** _<!-- TODO: paste your deployed app URL here, if applicable -->_
+- **Live URL:** <http://169.58.7.232:3020>
+
+### Test Users
+
+For testing, you can use these users:
+
+| Name         | Email                 | Password |
+| ------------ | --------------------- | -------- |
+| MD Pahlovi   | mdpahlovi@gmail.com   | `123456` |
+| Nida Abrar   | nidaabrar@gmail.com   | `123456` |
+| Sofia Rahman | sofiarahman@gmail.com | `123456` |
+| Noah Ibrahim | noahibrahim@gmail.com | `123456` |
+| Nabiha Jahan | nabihajahan@gmail.com | `123456` |
+| Yusuf Khan   | yusufkhan@gmail.com   | `123456` |
 
 ---
 
@@ -82,7 +95,30 @@ git clone https://github.com/mdpahlovi/BuddyScript.git
 cd BuddyScript
 ```
 
-### 2. Backend (`server/`)
+### 2. Run with Docker Compose
+
+1. Create a root `.env` file.
+
+```env
+AUTH_SECRET=yzSVCqb3KO7MXf8Nzcruqcf3MKxgvx9u
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+2. Build and start all services:
+
+```bash
+docker compose up --d
+```
+
+To seed test data:
+
+```bash
+docker compose exec -T postgres psql -U postgres -d buddy-script < server/prisma/seed.sql
+```
+
+### 3. Backend (`server/`) — local development
 
 ```bash
 cd server
@@ -92,7 +128,7 @@ npx prisma generate
 npm run start:dev
 ```
 
-### 3. Frontend (`client/`)
+### 4. Frontend (`client/`) — local development
 
 ```bash
 cd ../client

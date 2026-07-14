@@ -2,6 +2,7 @@ import type { AxiosResponse } from '@/lib/axios'
 import axios from '@/lib/axios'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
+import { v4 as uuid } from 'uuid'
 import type { Session } from './auth'
 import type { LikeType } from './like'
 import type { PostsData } from './post'
@@ -126,7 +127,7 @@ export function useCreateComment(postId: string, user: SessionUser) {
             const prev = queryClient.getQueryData<CommentsData>(key)
 
             const optimistic: Comment = {
-                id: `temp-${crypto.randomUUID()}`,
+                id: uuid(),
                 postId: postId,
                 userId: user.id,
                 parentId: payload.parentId ?? null,

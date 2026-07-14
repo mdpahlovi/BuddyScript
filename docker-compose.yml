@@ -2,7 +2,7 @@ name: buddyscript
 
 services:
     postgres:
-        image: postgres:16-alpine
+        image: postgres:alpine
         container_name: buddyscript-postgres
         restart: unless-stopped
         environment:
@@ -10,7 +10,7 @@ services:
             POSTGRES_PASSWORD: postgres
             POSTGRES_DB: buddy-script
         volumes:
-            - postgres-data:/var/lib/postgresql/data
+            - postgres-data:/var/lib/postgresql
         healthcheck:
             test: ["CMD-SHELL", "pg_isready -U postgres -d buddy-script"]
             interval: 10s
@@ -21,7 +21,7 @@ services:
             - buddyscript-net
 
     redis:
-        image: redis:7-alpine
+        image: redis:alpine
         container_name: buddyscript-redis
         restart: unless-stopped
         command: ["redis-server", "--appendonly", "yes"]
@@ -37,11 +37,10 @@ services:
             - buddyscript-net
 
     server:
+        container_name: buddyscript-server
         build:
             context: ./server
             dockerfile: Dockerfile
-        image: buddyscript-server:latest
-        container_name: buddyscript-server
         restart: unless-stopped
         environment:
             NODE_ENV: production
@@ -54,7 +53,7 @@ services:
 
             AUTH_SECRET: ${AUTH_SECRET}
             AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-app_session}
-            AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+            AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-true}
             AUTH_COOKIE_SAMESITE: ${AUTH_COOKIE_SAMESITE:-lax}
             SESSION_SHORT_TTL: ${SESSION_SHORT_TTL:-86400}
             SESSION_LONG_TTL: ${SESSION_LONG_TTL:-2592000}
@@ -69,26 +68,37 @@ services:
                 condition: service_healthy
             redis:
                 condition: service_healthy
-        ports:
-            - 3010:4000
         networks:
             - buddyscript-net
+            - dokploy-network
+        labels:
+            - traefik.enable=true
+            - traefik.http.routers.buddyscript-server.rule=Host(`buddyscript-api.mdpahlovi.com`)
+            - traefik.http.routers.buddyscript-server.entrypoints=websecure
+            - traefik.http.routers.buddyscript-server.tls.certResolver=letsencrypt
+            - traefik.docker.network=dokploy-network
+            - traefik.http.services.buddyscript-server.loadbalancer.server.port=4000
 
     client:
+        container_name: buddyscript-client
         build:
             context: ./client
             dockerfile: Dockerfile
             args:
-                VITE_APP_SERVER: ${VITE_APP_SERVER}
-        image: buddyscript-client:latest
-        container_name: buddyscript-client
+                VITE_APP_SERVER: https://buddyscript-api.mdpahlovi.com
         restart: unless-stopped
         depends_on:
             - server
-        ports:
-            - 3020:80
         networks:
             - buddyscript-net
+            - dokploy-network
+        labels:
+            - traefik.enable=true
+            - traefik.http.routers.buddyscript-client.rule=Host(`buddyscript.mdpahlovi.com`)
+            - traefik.http.routers.buddyscript-client.entrypoints=websecure
+            - traefik.http.routers.buddyscript-client.tls.certResolver=letsencrypt
+            - traefik.docker.network=dokploy-network
+            - traefik.http.services.buddyscript-client.loadbalancer.server.port=80
 
 volumes:
     postgres-data:
@@ -100,3 +110,5 @@ networks:
     buddyscript-net:
         name: buddyscript-net
         driver: bridge
+    dokploy-network:
+        external: true
