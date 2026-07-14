@@ -79,10 +79,13 @@ function updatePostInCache(queryClient: ReturnType<typeof useQueryClient>, postI
         if (!prev) return prev
         return {
             ...prev,
-            data: {
-                ...prev.data,
-                data: prev.data.data.map((p) => (p.id === postId ? updater(p) : p)),
-            },
+            pages: prev.pages.map((page) => ({
+                ...page,
+                data: {
+                    ...page.data,
+                    data: page.data.data.map((p) => (p.id === postId ? updater(p) : p)),
+                },
+            })),
         }
     })
 }

@@ -1,5 +1,6 @@
 import type { AxiosResponse } from '@/lib/axios'
 import axios from '@/lib/axios'
+import type { InfiniteData } from '@tanstack/react-query'
 import type { Like, LikeType } from './like'
 
 export type PostVisibility = 'PUBLIC' | 'PRIVATE'
@@ -38,7 +39,8 @@ export interface Post {
 
 export const PostsKey = ['posts']
 
-export type PostsData = Awaited<ReturnType<typeof postApi.list>>
+export type PostsPage = Awaited<ReturnType<typeof postApi.list>>
+export type PostsData = InfiniteData<PostsPage, number>
 
 export const postApi = {
     create: (payload: CreatePostPayload) => {

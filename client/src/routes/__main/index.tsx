@@ -2,7 +2,7 @@ import { CreatePost } from '@/components/feed/create-post'
 import { PostCard } from '@/components/feed/post-card'
 import { authApi, postApi, PostsKey, SessionKey } from '@/lib/api'
 import { resolveUserImage } from '@/lib/utils'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { toast } from 'react-toastify'
 
@@ -24,10 +24,17 @@ function RouteComponent() {
         onError: (error) => toast.error(error.message),
     })
 
-    const { data } = useQuery({
+    const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfiniteQuery({
         queryKey: PostsKey,
-        queryFn: () => postApi.list(),
+        queryFn: ({ pageParam }) => postApi.list({ page: pageParam }),
+        initialPageParam: 1,
+        getNextPageParam: (lastPage) => {
+            const meta = lastPage.data.meta
+            return meta.page < meta.totalPages ? meta.page + 1 : undefined
+        },
     })
+
+    const posts = data?.pages.flatMap((page) => page.data.data) ?? []
 
     return (
         <div className="_layout _layout_main_wrapper">
@@ -1357,9 +1364,20 @@ function RouteComponent() {
                                         {/* <!--For Mobile End--> */}
                                         <CreatePost />
 
-                                        {data?.data.data.length
-                                            ? data.data.data.map((post) => <PostCard key={post.id} post={post} />)
-                                            : null}
+                                        {posts.length ? posts.map((post) => <PostCard key={post.id} post={post} />) : null}
+
+                                        {hasNextPage ? (
+                                            <div className="d-flex justify-content-center _padd_t16 _padd_b24">
+                                                <button
+                                                    type="button"
+                                                    className="_feed_inner_text_area_btn_link"
+                                                    onClick={() => fetchNextPage()}
+                                                    disabled={isFetchingNextPage}
+                                                >
+                                                    {isFetchingNextPage ? 'Loading...' : 'See More'}
+                                                </button>
+                                            </div>
+                                        ) : null}
                                     </div>
                                 </div>
                             </div>
