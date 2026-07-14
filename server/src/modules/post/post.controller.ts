@@ -1,6 +1,6 @@
 import 'multer';
 
-import { Body, Controller, Get, Param, Patch, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { UserSession } from 'src/modules/auth/decorators/session.decorator';
 import { Session } from 'src/modules/auth/decorators/session.decorator';
@@ -33,5 +33,10 @@ export class PostController {
     @Get()
     list(@Session() session: UserSession, @Query() query: ListPostDto) {
         return this.postService.list(session.user.id, query);
+    }
+
+    @Delete(':id')
+    remove(@Session() session: UserSession, @Param('id') id: string) {
+        return this.postService.remove(session.user.id, id);
     }
 }

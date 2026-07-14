@@ -2,9 +2,15 @@ import type { AxiosResponse } from '@/lib/axios'
 import axios from '@/lib/axios'
 import type { Like, LikeType } from './like'
 
-type PostVisibility = 'PUBLIC' | 'PRIVATE'
+export type PostVisibility = 'PUBLIC' | 'PRIVATE'
 
 export interface CreatePostPayload {
+    content?: string
+    visibility?: PostVisibility
+    image?: File | null
+}
+
+export interface UpdatePostPayload {
     content?: string
     visibility?: PostVisibility
     image?: File | null
@@ -55,4 +61,25 @@ export const postApi = {
     },
 
     list: (query?: { page?: number; limit?: number }) => axios.get<AxiosResponse<Post[], true>>('/post', { params: query }),
+
+    update: (postId: string, payload: UpdatePostPayload) => {
+        const formData = new FormData()
+        if (payload.content !== undefined) {
+            formData.append('content', payload.content)
+        }
+        if (payload.visibility) {
+            formData.append('visibility', payload.visibility)
+        }
+        if (payload.image) {
+            formData.append('image', payload.image)
+        }
+
+        return axios.patch<AxiosResponse<Post>>(`/post/${postId}`, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        })
+    },
+
+    remove: (postId: string) => axios.delete<AxiosResponse<{ id: string }>>(`/post/${postId}`),
 }

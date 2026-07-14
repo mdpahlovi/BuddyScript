@@ -1,14 +1,56 @@
-import type { Post } from '@/lib/api'
+import type { Post, UpdatePostPayload } from '@/lib/api'
+import { PostsKey, postApi } from '@/lib/api'
 import { capitalize, resolveUserImage, timeAgo } from '@/lib/utils'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouteContext } from '@tanstack/react-router'
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { PostComments } from './post-comments'
 import { PostReaction } from './post-reaction'
 
 export function PostCard({ post }: { post: Post }) {
     const { user } = useRouteContext({ from: '/__main/' })
+    const queryClient = useQueryClient()
     const [isDropdownOpen, setIsDropdownOpen] = useState(false)
     const [isCommentsOpen, setIsCommentsOpen] = useState(false)
+
+    const isPrivate = post.visibility === 'PRIVATE'
+
+    const updateMutation = useMutation({
+        mutationFn: (payload: UpdatePostPayload) => postApi.update(post.id, payload),
+        onSuccess: () => {
+            toast.success('Post updated successfully')
+            setIsDropdownOpen(false)
+            queryClient.invalidateQueries({ queryKey: PostsKey })
+        },
+        onError: () => {
+            toast.error('Failed to update post visibility')
+        },
+    })
+
+    const deleteMutation = useMutation({
+        mutationFn: () => postApi.remove(post.id),
+        onSuccess: () => {
+            toast.success('Post deleted successfully')
+            setIsDropdownOpen(false)
+            queryClient.invalidateQueries({ queryKey: PostsKey })
+        },
+        onError: () => {
+            toast.error('Failed to delete post')
+        },
+    })
+
+    const handleToggleVisibility = () => {
+        if (updateMutation.isPending) return
+        updateMutation.mutate({ visibility: isPrivate ? 'PUBLIC' : 'PRIVATE' })
+    }
+
+    const handleDelete = () => {
+        if (deleteMutation.isPending) return
+        if (window.confirm('Are you sure you want to delete this post?')) {
+            deleteMutation.mutate()
+        }
+    }
 
     return (
         <div className="_feed_inner_timeline_post_area _b_radious6 _padd_b24 _padd_t24 _mar_b16">
@@ -75,24 +117,35 @@ export function PostCard({ post }: { post: Post }) {
                                         Turn On Notification
                                     </a>
                                 </li>
-                                <li className="_feed_timeline_dropdown_item">
-                                    <a href="#0" className="_feed_timeline_dropdown_link">
-                                        <span>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 18 18">
-                                                <path
-                                                    stroke="#1890FF"
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth="1.2"
-                                                    d="M14.25 2.25H3.75a1.5 1.5 0 00-1.5 1.5v10.5a1.5 1.5 0 001.5 1.5h10.5a1.5 1.5 0 001.5-1.5V3.75a1.5 1.5 0 00-1.5-1.5zM6.75 6.75l4.5 4.5M11.25 6.75l-4.5 4.5"
-                                                />
-                                            </svg>
-                                        </span>
-                                        Hide
-                                    </a>
-                                </li>
                                 {user.id === post.user.id ? (
                                     <>
+                                        <li className="_feed_timeline_dropdown_item">
+                                            <button
+                                                type="button"
+                                                className="_feed_timeline_dropdown_link"
+                                                onClick={handleToggleVisibility}
+                                                disabled={updateMutation.isPending}
+                                            >
+                                                <span>
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        width="18"
+                                                        height="18"
+                                                        fill="none"
+                                                        viewBox="0 0 18 18"
+                                                    >
+                                                        <path
+                                                            stroke="#1890FF"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            strokeWidth="1.2"
+                                                            d="M14.25 2.25H3.75a1.5 1.5 0 00-1.5 1.5v10.5a1.5 1.5 0 001.5 1.5h10.5a1.5 1.5 0 001.5-1.5V3.75a1.5 1.5 0 00-1.5-1.5zM6.75 6.75l4.5 4.5M11.25 6.75l-4.5 4.5"
+                                                        />
+                                                    </svg>
+                                                </span>
+                                                {updateMutation.isPending ? 'Saving...' : isPrivate ? 'Show' : 'Hide'}
+                                            </button>
+                                        </li>
                                         <li className="_feed_timeline_dropdown_item">
                                             <a href="#0" className="_feed_timeline_dropdown_link">
                                                 <span>
@@ -123,7 +176,12 @@ export function PostCard({ post }: { post: Post }) {
                                             </a>
                                         </li>
                                         <li className="_feed_timeline_dropdown_item">
-                                            <a href="#0" className="_feed_timeline_dropdown_link">
+                                            <button
+                                                type="button"
+                                                className="_feed_timeline_dropdown_link"
+                                                onClick={handleDelete}
+                                                disabled={deleteMutation.isPending}
+                                            >
                                                 <span>
                                                     <svg
                                                         xmlns="http://www.w3.org/2000/svg"
@@ -141,8 +199,8 @@ export function PostCard({ post }: { post: Post }) {
                                                         />
                                                     </svg>
                                                 </span>
-                                                Delete Post
-                                            </a>
+                                                {deleteMutation.isPending ? 'Deleting...' : 'Delete Post'}
+                                            </button>
                                         </li>
                                     </>
                                 ) : null}

@@ -136,4 +136,19 @@ export class PostService {
             },
         };
     }
+
+    async remove(userId: string, postId: string) {
+        const post = await this.prisma.post.findUnique({
+            where: { id: postId },
+            select: { userId: true, image: true },
+        });
+
+        if (!post) throw new NotFoundException('Post not found');
+
+        if (post.userId !== userId) throw new ForbiddenException('You can only delete your own post');
+
+        await this.prisma.post.delete({ where: { id: postId } });
+
+        return { data: { id: postId } };
+    }
 }

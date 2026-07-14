@@ -5682,6 +5682,11 @@ button._nav_dropdown_link {
     border-radius: 50%;
     margin: 0 8px 0 0;
 }
+button._feed_timeline_dropdown_link {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
 /*---- Dropdown Css End ----*/
 
 /*----- For Mobile Version Css End ------*/
