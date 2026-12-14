@@ -24,6 +24,8 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Static files
 COPY --from=build /app/dist /usr/share/nginx/html
+COPY docker-entrypoint.d/env.sh /docker-entrypoint.d/env.sh
+RUN chmod +x /docker-entrypoint.d/env.sh
 
 EXPOSE 80
 

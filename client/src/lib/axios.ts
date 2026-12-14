@@ -1,6 +1,12 @@
 import axios from 'axios'
 
-const BASE_URL = import.meta.env.VITE_APP_SERVER
+declare global {
+    interface Window {
+        __env__?: { VITE_APP_SERVER?: string }
+    }
+}
+
+const BASE_URL = window.__env__?.VITE_APP_SERVER || import.meta.env.VITE_APP_SERVER
 const baseAxios = axios.create({ baseURL: `${BASE_URL}/api/v1`, withCredentials: true })
 
 export type ErrorResponse = { status: number; message: string }
